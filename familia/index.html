@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallos Mármol — Mármol, granito, cuarzo y revestimientos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gallos Mármol: mármol, granito, cuarzo, travertino y porcelanato en stock permanente. Despacho a obra en Lima y venta al por mayor.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <!-- Open Graph (og:image y og:url requieren tu dominio absoluto: agrégalos al publicar) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gallos Mármol">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Gallos Mármol — Mármol, granito, cuarzo y revestimientos">
+  <meta property="og:description" content="Mármol, granito, cuarzo, travertino y porcelanato en stock permanente. Despacho a obra en Lima y venta al por mayor.">
+
+  <link rel="icon" type="image/png" href="../shared/assets/foto_02.png">
+  <link rel="preconnect" href="https://qfwhwolehgjomjanvydu.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://drive.google.com" crossorigin>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/public.css">
+
+  <!-- Tipografía Aventa (archivos locales) -->
+  <style>
+    @font-face {
+      font-family: 'Aventa';
+      src: url('../shared/fonts/aventa/Aventa-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+
+  <!-- Las animaciones de aparición solo se activan con JavaScript.
+       Si el módulo no carga en 2,5 s, se desactivan y todo el contenido queda visible. -->
+  <script>
+    document.documentElement.classList.add('ix-js');
+    setTimeout(function () {
+      if (!window.__ixListo) document.documentElement.classList.remove('ix-js');
+    }, 2500);
+  </script>
+
+  <script type="application/ld+json" id="org-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Gallos Mármol S.A.C.",
+    "description": "Mármol, granito, cuarzo, travertino y porcelanato en stock permanente, con despacho a obra en Lima y venta al por mayor."
+  }
+  </script>
+
+  <style>
+    /* ============================================================
+       INICIO — Estilos locales (prefijo ix-)
+       Mobile first · minimalista · marca: granate, crema y tinta
+       ============================================================ */
+    :root {
+      --ix-ink: #171717;
+      --ix-muted: #6b6b6b;
+      --ix-line: #DDD5C5;
+      --ix-soft: #FAF9F6;
+      --ix-brand: #800000;
+      --ix-brand-dark: #4d0000;
+      --ix-display: 'Aventa', Georgia, serif;
+      --ix-body: 'Aventa', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      --ix-pad: 18px;
+      --ix-max: 1180px;
+      --ix-ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    /* Tipografía base */
+    body {
+      font-family: var(--ix-body);
+    }
+
+    /* --- Accesibilidad --- */
+    .ix-skip {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 1000;
+      padding: 10px 16px;
+      background: var(--ix-brand);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: top .15s ease;
+    }
+    .ix-skip:focus { top: 12px; }
+
+    .ix-sr {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    #contenido:focus { outline: none; }
+
+    /* --- Aparición al hacer scroll (solo con JS) --- */
+    .ix-js .ix-reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s ease, transform .6s var(--ix-ease);
+      transition-delay: var(--ix-d, 0ms);
+    }
+    .ix-js .ix-reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* --- Botones --- */
+    .ix-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+    }
+    .ix-btn:active { transform: translateY(1px); }
+    .ix-btn:focus-visible,
+    .ix-link:focus-visible,
+    .ix-door__link:focus-visible {
+      outline: 2px solid var(--ix-brand);
+      outline-offset: 3px;
+    }
+    .ix-btn--primary { background: var(--ix-brand); border-color: var(--ix-brand); color: #fff; }
+    .ix-btn--primary:hover { background: var(--ix-brand-dark); border-color: var(--ix-brand-dark); }
+    .ix-btn--ghost { background: #fff; border-color: var(--ix-line); color: var(--ix-ink); }
+    .ix-btn--ghost:hover { border-color: var(--ix-brand); color: var(--ix-brand); }
+
+    /* --- Hero --- */
+    .ix-hero {
+      background: linear-gradient(180deg, var(--ix-soft), #fff);
+      border-bottom: 1px solid var(--ix-line);
+    }
+    .ix-hero__in {
+      max-width: var(--ix-max);
+      margin: 0 auto;
+      padding: 36px var(--ix-pad) 34px;
+    }
+    .ix-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--ix-brand);
+    }
+    .ix-eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 2px;
+      background: var(--ix-brand);
+      flex-shrink: 0;
+    }
+    .ix-hero h1 {
+      margin: 14px 0 14px;
+      max-width: 18ch;
+      font-family: var(--ix-display);
+      font-size: clamp(30px, 8.5vw, 54px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.015em;
+      color: var(--ix-ink);
+    }
+    .ix-hero__lead {
+      margin: 0;
+      max-width: 56ch;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ix-muted);
+    }
+    .ix-hero__cta {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .ix-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .ix-chips li {
+      padding: 7px 12px;
+      border: 1px solid var(--ix-line);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ix-ink);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ix-hero__in > * { animation: ix-rise .7s var(--ix-ease) both; }
+      .ix-hero__in > :nth-child(2) { animation-delay: .08s; }
+      .ix-hero__in > :nth-child(3) { animation-delay: .16s; }
+      .ix-hero__in > :nth-child(4) { animation-delay: .24s; }
+      .ix-hero__in > :nth-child(5) { animation-delay: .32s; }
+    }
+    @keyframes ix-rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* --- Secciones --- */
+    .ix-section {
+      max-width: var(--ix-max);
+      margin: 0 auto;
+      padding: 44px var(--ix-pad);
+    }
+    .ix-section--fin { padding-bottom: 44px; }
+
+    .ix-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 20px;
+    }
+    .ix-head h2 {
+      margin: 0;
+      font-family: var(--ix-display);
+      font-size: clamp(23px, 5.5vw, 34px);
+      font-weight: 400;
+      letter-spacing: -.01em;
+      color: var(--ix-ink);
+    }
+    .ix-head p {
+      margin: 6px 0 0;
+      max-width: 48ch;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ix-muted);
+    }
+    .ix-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ix-brand);
+      text-decoration: none;
+    }
+    .ix-link:hover { text-decoration: underline; }
+    .ix-link svg { transition: transform .2s var(--ix-ease); }
+    .ix-link:hover svg { transform: translateX(3px); }
+
+    /* --- Las tres puertas --- */
+    .ix-doors {
+      display: grid;
+      gap: 14px;
+    }
+    .ix-door {
+      min-width: 0;
+      border: 1px solid var(--ix-line);
+      border-radius: 16px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color .25s ease, box-shadow .25s ease, transform .25s var(--ix-ease);
+    }
+    .ix-door:nth-child(2) { --ix-d: 90ms; }
+    .ix-door:nth-child(3) { --ix-d: 180ms; }
+
+    .ix-door__link {
+      display: grid;
+      gap: 12px;
+      padding: 20px 18px 18px;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 16px;
+    }
+    .ix-door__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ix-door__num {
+      font-family: var(--ix-display);
+      font-size: 13px;
+      letter-spacing: .14em;
+      color: var(--ix-muted);
+    }
+    .ix-door__tag {
+      padding: 4px 10px;
+      border: 1px solid var(--ix-line);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--ix-ink);
+      white-space: nowrap;
+    }
+    .ix-door__tag--marca {
+      background: var(--ix-brand);
+      border-color: var(--ix-brand);
+      color: #fff;
+    }
+    .ix-door__titulo {
+      margin: 0;
+      font-family: var(--ix-display);
+      font-size: clamp(25px, 6.5vw, 32px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -.01em;
+      color: var(--ix-ink);
+    }
+    .ix-door__texto {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ix-muted);
+    }
+    .ix-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .ix-thumbs[hidden] { display: none; }
+    .ix-thumb {
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--ix-soft);
+    }
+    .ix-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s var(--ix-ease);
+    }
+    .ix-door__pie {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 4px;
+    }
+    .ix-door__meta {
+      font-size: 13px;
+      color: var(--ix-muted);
+    }
+    .ix-door__meta[hidden] { display: none; }
+    .ix-door__meta strong {
+      color: var(--ix-ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .ix-door__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ix-brand);
+    }
+    .ix-door__cta svg { transition: transform .25s var(--ix-ease); }
+
+    .ix-door:active { transform: scale(.992); }
+
+    @media (hover: hover) {
+      .ix-door:hover {
+        border-color: var(--ix-brand);
+        box-shadow: 0 14px 34px -22px rgba(128, 0, 0, .45);
+        transform: translateY(-3px);
+      }
+      .ix-door:hover .ix-door__cta svg { transform: translateX(5px); }
+      .ix-door:hover .ix-thumb img { transform: scale(1.06); }
+    }
+
+    @media (min-width: 900px) {
+      .ix-doors {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .ix-door__link { height: 100%; align-content: start; padding: 24px 22px 22px; }
+      .ix-door__pie { margin-top: auto; }
+    }
+
+    /* Al pasar el cursor (o enfocar con teclado), la puerta activa se ensancha ligeramente */
+    @media (hover: hover) and (min-width: 900px) {
+      .ix-doors { transition: grid-template-columns .5s var(--ix-ease); }
+      .ix-doors:has(.ix-door:nth-child(1):hover),
+      .ix-doors:has(.ix-door:nth-child(1):focus-within) { grid-template-columns: 1.18fr 1fr 1fr; }
+      .ix-doors:has(.ix-door:nth-child(2):hover),
+      .ix-doors:has(.ix-door:nth-child(2):focus-within) { grid-template-columns: 1fr 1.18fr 1fr; }
+      .ix-doors:has(.ix-door:nth-child(3):hover),
+      .ix-doors:has(.ix-door:nth-child(3):focus-within) { grid-template-columns: 1fr 1fr 1.18fr; }
+    }
+
+    /* --- Esqueletos de carga --- */
+    .ix-skel,
+    .ix-skel-card {
+      background: linear-gradient(90deg, #efece4 25%, #f7f4ec 50%, #efece4 75%);
+      background-size: 200% 100%;
+      animation: ix-shimmer 1.5s infinite;
+    }
+    .ix-skel-card {
+      display: block;
+      min-height: 230px;
+      border-radius: 14px;
+    }
+    @keyframes ix-shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .ix-error {
+      grid-column: 1 / -1;
+      padding: 32px 18px;
+      border: 1px dashed var(--ix-line);
+      border-radius: 14px;
+      text-align: center;
+      color: var(--ix-muted);
+      font-size: 14px;
+    }
+    .ix-error p { margin: 0 0 12px; }
+
+    /* --- Cierre --- */
+    .ix-cta__box {
+      padding: 30px 20px;
+      border: 1px solid var(--ix-line);
+      border-radius: 20px;
+      background: var(--ix-soft);
+      text-align: center;
+    }
+    .ix-cta__box h2 {
+      margin: 0 0 8px;
+      font-family: var(--ix-display);
+      font-size: clamp(23px, 5.5vw, 32px);
+      font-weight: 400;
+      letter-spacing: -.01em;
+      color: var(--ix-ink);
+    }
+    .ix-cta__box p {
+      margin: 0 auto;
+      max-width: 46ch;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ix-muted);
+    }
+    .ix-cta__btns {
+      display: grid;
+      gap: 10px;
+      max-width: 420px;
+      margin: 22px auto 0;
+    }
+
+    /* --- Pantallas medianas y grandes --- */
+    @media (min-width: 560px) {
+      .ix-hero__cta { grid-auto-flow: column; grid-auto-columns: max-content; }
+      .ix-cta__btns { grid-auto-flow: column; grid-auto-columns: 1fr; max-width: 520px; }
+    }
+    @media (min-width: 720px) {
+      :root { --ix-pad: 28px; }
+      .ix-hero__in { padding: 72px var(--ix-pad) 64px; }
+      .ix-hero h1 { max-width: 20ch; }
+      .ix-hero__lead { font-size: 17px; }
+      .ix-section { padding-top: 64px; padding-bottom: 64px; }
+      .ix-section--fin { padding-bottom: 64px; }
+      .ix-cta__box { padding: 48px 32px; }
+    }
+
+    /* --- Movimiento reducido --- */
+    @media (prefers-reduced-motion: reduce) {
+      .ix-js .ix-reveal { opacity: 1; transform: none; transition: none; }
+      .ix-door,
+      .ix-doors,
+      .ix-thumb img,
+      .ix-link svg,
+      .ix-door__cta svg { transition: none !important; }
+      .ix-skel,
+      .ix-skel-card { animation: none; }
+    }
+  </style>
+  <noscript>
+    <style>.ix-skel, .ix-skel-card { display: none; }</style>
+  </noscript>
+</head>
+<body class="page-inicio" data-linea="inicio">
+
+<a class="ix-skip" href="#contenido">Saltar al contenido</a>
+
+<!-- ============================================================ -->
+<!-- HEADER -->
+<!-- ============================================================ -->
+<header class="pub-header" id="pub-header"></header>
+
+<main id="contenido" tabindex="-1">
+
+  <!-- ============================================================ -->
+  <!-- HERO -->
+  <!-- ============================================================ -->
+  <section class="ix-hero" aria-labelledby="ix-h1">
+    <div class="ix-hero__in">
+      <p class="ix-eyebrow">Piedra natural y revestimientos desde 1998</p>
+      <h1 id="ix-h1">La piedra correcta para cada proyecto.</h1>
+      <p class="ix-hero__lead">Mármol, granito, cuarzo, travertino y porcelanato en stock permanente, con despacho a obra en Lima y venta al por mayor para arquitectos, constructoras y showrooms.</p>
+      <div class="ix-hero__cta">
+        <a href="catalogo.html" class="ix-btn ix-btn--primary" data-track="home_cta" data-track-boton="explorar_catalogo">Explorar catálogo</a>
+      </div>
+      <ul class="ix-chips" aria-label="Lo que ofrecemos">
+        <li>Stock permanente</li>
+        <li>Despacho a obra en Lima</li>
+        <li>Venta al por mayor</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- LAS TRES PUERTAS: CATÁLOGO, OUTLET Y SALDOS -->
+  <!-- ============================================================ -->
+  <section class="ix-section" aria-labelledby="ix-puertas-t">
+    <div class="ix-head ix-reveal">
+      <div>
+        <p class="ix-eyebrow">Explora</p>
+        <h2 id="ix-puertas-t">Tres formas de encontrar tu piedra</h2>
+      </div>
+    </div>
+
+    <div class="ix-doors">
+
+      <article class="ix-door ix-reveal" data-linea="catalogo">
+        <a class="ix-door__link" href="catalogo.html" data-track="home_puerta" data-track-destino="catalogo">
+          <span class="ix-door__top">
+            <span class="ix-door__num" aria-hidden="true">01</span>
+            <span class="ix-door__tag">Stock permanente</span>
+          </span>
+          <h3 class="ix-door__titulo">Catálogo</h3>
+          <p class="ix-door__texto">Mármol, granito, cuarzo, travertino y porcelanato, con formatos, acabados y orígenes para cada proyecto.</p>
+          <span class="ix-thumbs" data-thumbs aria-hidden="true">
+            <span class="ix-thumb ix-skel"></span><span class="ix-thumb ix-skel"></span><span class="ix-thumb ix-skel"></span>
+          </span>
+          <span class="ix-door__pie">
+            <span class="ix-door__meta" hidden><strong data-count>0</strong> productos</span>
+            <span class="ix-door__cta">Explorar catálogo
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </span>
+        </a>
+      </article>
+
+      <article class="ix-door ix-reveal" data-linea="outlet">
+        <a class="ix-door__link" href="outlet.html" data-track="home_puerta" data-track-destino="outlet">
+          <span class="ix-door__top">
+            <span class="ix-door__num" aria-hidden="true">02</span>
+            <span class="ix-door__tag ix-door__tag--marca">Precio especial</span>
+          </span>
+          <h3 class="ix-door__titulo">Outlet</h3>
+          <p class="ix-door__texto">Lotes limitados por saldo de stock, fin de línea o devolución de obra.</p>
+          <span class="ix-thumbs" data-thumbs aria-hidden="true">
+            <span class="ix-thumb ix-skel"></span><span class="ix-thumb ix-skel"></span><span class="ix-thumb ix-skel"></span>
+          </span>
+          <span class="ix-door__pie">
+            <span class="ix-door__meta" hidden><strong data-count>0</strong> productos</span>
+            <span class="ix-door__cta">Ver outlet
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </span>
+        </a>
+      </article>
+
+      <article class="ix-door ix-reveal" data-linea="saldos">
+        <a class="ix-door__link" href="saldos_exportacion.html" data-track="home_puerta" data-track-destino="saldos">
+          <span class="ix-door__top">
+            <span class="ix-door__num" aria-hidden="true">03</span>
+            <span class="ix-door__tag">Piezas únicas</span>
+          </span>
+          <h3 class="ix-door__titulo">Saldos de exportación</h3>
+          <p class="ix-door__texto">Retazos y piezas sobrantes de contenedores de exportación, ideales para proyectos pequeños o de diseño puntual.</p>
+          <span class="ix-thumbs" data-thumbs aria-hidden="true">
+            <span class="ix-thumb ix-skel"></span><span class="ix-thumb ix-skel"></span><span class="ix-thumb ix-skel"></span>
+          </span>
+          <span class="ix-door__pie">
+            <span class="ix-door__meta" hidden><strong data-count>0</strong> productos</span>
+            <span class="ix-door__cta">Ver saldos
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </span>
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CIERRE -->
+  <!-- ============================================================ -->
+  <section class="ix-section ix-section--fin" aria-labelledby="ix-cta-t">
+    <div class="ix-cta__box ix-reveal">
+      <h2 id="ix-cta-t">¿Buscas un material específico?</h2>
+      <p>Explora nuestro catálogo completo y encuentra la piedra correcta para tu proyecto.</p>
+      <div class="ix-cta__btns">
+        <a href="catalogo.html" class="ix-btn ix-btn--primary" data-track="home_cta" data-track-boton="ver_catalogo_final">Ver catálogo</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================ -->
+<!-- SCRIPTS -->
+<!-- ============================================================ -->
+<script src="../shared/js/shared.js" defer></script>
+<script src="assets/js/pub-shell.js" defer></script>
+<script src="assets/js/tracking.js" defer></script>
+
+<script type="module">
+  // ============================================================
+  // IMPORTACIONES
+  // ============================================================
+  import { supabase, CatalogoAPI } from '../shared/js/supabase-client.js';
+  import { stoneSwatchStyle } from './assets/js/public.js';
+
+  // Señal para el respaldo del <head>: el módulo cargó bien
+  window.__ixListo = true;
+
+  // ============================================================
+  // UTILIDADES
+  // ============================================================
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function conTimeout(promesa, ms) {
+    let t;
+    const limite = new Promise((_, reject) => {
+      t = setTimeout(() => reject(new Error('timeout')), ms);
+    });
+    return Promise.race([promesa, limite]).finally(() => clearTimeout(t));
+  }
+
+  const formatear = (n) => Number(n).toLocaleString('es-PE');
+
+  // ============================================================
+  // HEADER (sin footer)
+  // ============================================================
+  if (typeof pubHeader === 'function') {
+    pubHeader('inicio');
+  } else {
+    console.warn('[inicio] pubHeader no está disponible (revisa pub-shell.js)');
+  }
+
+  // ============================================================
+  // DATOS DE LA ORGANIZACIÓN (url y logo con el dominio real)
+  // ============================================================
+  function completarSchema() {
+    const el = document.getElementById('org-schema');
+    if (!el) return;
+    try {
+      const data = JSON.parse(el.textContent);
+      data.url = location.origin + location.pathname.replace(/index\.html$/, '');
+      data.logo = `${location.origin}/shared/assets/foto_02.png`;
+      el.textContent = JSON.stringify(data);
+    } catch { /* ignorar */ }
+  }
+
+  // ============================================================
+  // APARICIÓN AL HACER SCROLL + CONTADORES
+  // ============================================================
+  const conteos = new Map();
+  const visibles = new Set();
+  const animados = new Set();
+
+  function animarNumero(el, destino) {
+    if (!el) return;
+    if (reduceMotion || destino < 2) {
+      el.textContent = formatear(destino);
+      return;
+    }
+    const duracion = 900;
+    const inicio = performance.now();
+    const paso = (ahora) => {
+      const p = Math.min(1, (ahora - inicio) / duracion);
+      const suave = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatear(Math.round(destino * suave));
+      if (p < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+
+  function mostrarConteo(linea) {
+    if (!conteos.has(linea) || !visibles.has(linea) || animados.has(linea)) return;
+    animados.add(linea);
+    const $door = document.querySelector(`.ix-door[data-linea="${linea}"]`);
+    const $meta = $door?.querySelector('.ix-door__meta');
+    if (!$meta) return;
+    $meta.hidden = false;
+    animarNumero($meta.querySelector('[data-count]'), conteos.get(linea));
+  }
+
+  function iniciarAparicion() {
+    const nodos = document.querySelectorAll('.ix-reveal');
+
+    const marcarPuerta = (nodo) => {
+      const linea = nodo.dataset?.linea;
+      if (!linea) return;
+      visibles.add(linea);
+      mostrarConteo(linea);
+    };
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      nodos.forEach((n) => { n.classList.add('is-in'); marcarPuerta(n); });
+      return;
+    }
+
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.add('is-in');
+        marcarPuerta(entrada.target);
+        observador.unobserve(entrada.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    nodos.forEach((n) => observador.observe(n));
+  }
+
+  // ============================================================
+  // LAS TRES PUERTAS: conteo + miniaturas reales de cada línea
+  // ============================================================
+  async function contarProductos(linea) {
+    const { count, error } = await supabase
+      .from('vw_productos_lineas')
+      .select('sku', { count: 'exact', head: true })
+      .eq('linea', linea);
+    if (error) throw error;
+    return count ?? 0;
+  }
+
+  function aplicarMuestra(span, producto) {
+    try {
+      const estilo = stoneSwatchStyle(producto.familia_nombre || 'Mármol', producto.sku);
+      if (typeof estilo === 'string' && estilo.trim()) span.style.cssText = estilo;
+    } catch { /* sin muestra de color */ }
+  }
+
+  function crearMiniatura(producto) {
+    const span = document.createElement('span');
+    span.className = 'ix-thumb';
+
+    if (producto.imagen_url) {
+      const img = new Image();
+      img.alt = '';
+      img.width = 160;
+      img.height = 160;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.src = producto.imagen_url;
+      img.addEventListener('error', () => {
+        img.remove();
+        aplicarMuestra(span, producto);
+      }, { once: true });
+      span.append(img);
+    } else {
+      aplicarMuestra(span, producto);
+    }
+    return span;
+  }
+
+  /** Prefiere productos con foto y destacados; completa con muestras de color. */
+  function elegirMiniaturas(lista) {
+    const conFoto = lista.filter((p) => p && p.imagen_url);
+    const elegidos = [...conFoto]
+      .sort((a, b) => Number(!!b.destacado) - Number(!!a.destacado))
+      .slice(0, 3);
+    for (const p of lista) {
+      if (elegidos.length >= 3) break;
+      if (p && !elegidos.includes(p)) elegidos.push(p);
+    }
+    return elegidos;
+  }
+
+  async function cargarPuerta(linea) {
+    const $door = document.querySelector(`.ix-door[data-linea="${linea}"]`);
+    if (!$door) return;
+    const $thumbs = $door.querySelector('[data-thumbs]');
+
+    const [resConteo, resProductos] = await Promise.allSettled([
+      conTimeout(contarProductos(linea), 10000),
+      conTimeout(CatalogoAPI.getProductos({ linea, limit: 6 }), 12000)
+    ]);
+
+    if (resProductos.status === 'fulfilled' && Array.isArray(resProductos.value) && resProductos.value.length) {
+      $thumbs.replaceChildren(...elegirMiniaturas(resProductos.value).map((p) => crearMiniatura(p)));
+    } else {
+      $thumbs.hidden = true;
+      if (resProductos.status === 'rejected') console.warn(`[inicio] miniaturas de ${linea}:`, resProductos.reason?.message);
+    }
+
+    if (resConteo.status === 'fulfilled' && resConteo.value > 0) {
+      conteos.set(linea, resConteo.value);
+      mostrarConteo(linea);
+    } else if (resConteo.status === 'rejected') {
+      console.warn(`[inicio] conteo de ${linea}:`, resConteo.reason?.message);
+    }
+  }
+
+  // ============================================================
+  // INICIO
+  // ============================================================
+  completarSchema();
+  iniciarAparicion();
+
+  Promise.allSettled(['catalogo', 'outlet', 'saldos'].map(cargarPuerta));
+</script>
+
+</body>
+</html>

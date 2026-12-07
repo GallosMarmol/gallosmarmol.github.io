@@ -1,0 +1,83 @@
+/* ============================================================
+   15. ACCESIBILIDAD
+   ============================================================ */
+
+/* ============================================================
+   FOCUS VISIBLE
+   ============================================================ */
+body.gm-a11y :focus-visible {
+  outline: 2px solid #6b0000;
+  outline-offset: 2px;
+}
+
+body.gm-a11y button:focus:not(:focus-visible),
+body.gm-a11y a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ============================================================
+   PREFERS-REDUCED-MOTION (global)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   PREFERS-CONTRAST-MORE
+   ============================================================ */
+@media (prefers-contrast: more) {
+  .product-card {
+    border-color: #6b0000;
+  }
+
+  .product-card .price {
+    color: #6b0000;
+    font-weight: 800;
+  }
+
+  .saldos-familia-chip,
+  .saldos-controls__btn,
+  .saldos-toggle-destacados {
+    border-width: 2px;
+  }
+}
+
+/* ============================================================
+   SR-ONLY (texto solo para lectores de pantalla)
+   ============================================================ */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ============================================================
+   ALTO CONTRASTE (opcional, activable con body.alto-contraste)
+   ============================================================ */
+body.alto-contraste {
+  --p-primary: #4d0000;
+  --p-text: #000000;
+  --p-bg: #ffffff;
+}
+
+body.alto-contraste .product-card {
+  border: 2px solid #000;
+}
+
+body.alto-contraste .product-card .price {
+  color: #4d0000;
+  font-weight: 800;
+}

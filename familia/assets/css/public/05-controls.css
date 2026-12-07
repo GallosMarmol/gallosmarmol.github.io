@@ -1,0 +1,472 @@
+/* ============================================================
+   05. BARRA DE CONTROLES + CHIPS DE FAMILIA
+   ============================================================ */
+
+/* --- Chips de familia --- */
+.saldos-familias {
+  display: flex;
+  gap: 8px;
+  padding: 0 0 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.saldos-familias::-webkit-scrollbar {
+  display: none;
+}
+
+.saldos-familia-chip {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--p-primary-25, #d4cdbc);
+  background: #fff;
+  color: var(--p-primary, #6b0000);
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s ease;
+  white-space: nowrap;
+}
+
+.saldos-familia-chip:hover {
+  border-color: var(--p-primary, #6b0000);
+  background: var(--p-primary-05, rgba(107, 0, 0, .05));
+}
+
+.saldos-familia-chip.active {
+  background: var(--p-primary, #6b0000);
+  color: var(--p-secondary, #e8e4d2);
+  border-color: var(--p-primary, #6b0000);
+}
+
+.saldos-familia-chip .chip-count {
+  display: inline-block;
+  padding: 1px 6px;
+  background: rgba(107, 0, 0, 0.1);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.saldos-familia-chip.active .chip-count {
+  background: rgba(232, 228, 210, 0.25);
+  color: var(--p-secondary, #e8e4d2);
+}
+
+@media (min-width: 768px) {
+  .saldos-familias {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+/* --- Chips de filtros activos --- */
+.saldos-activos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.saldos-activo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 12px;
+  border-radius: 999px;
+  background: var(--p-primary, #6b0000);
+  color: var(--p-secondary, #e8e4d2);
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .15s ease;
+}
+
+.saldos-activo:hover {
+  background: #4d0000;
+}
+
+.saldos-activo__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(232, 228, 210, .25);
+  color: var(--p-secondary, #e8e4d2);
+  flex-shrink: 0;
+}
+
+.saldos-activo__close svg {
+  display: block;
+  width: 9px;
+  height: 9px;
+}
+
+.saldos-activo--clear {
+  background: transparent;
+  color: var(--p-primary, #6b0000);
+  border: 1px solid var(--p-primary-25, #d4cdbc);
+}
+
+.saldos-activo--clear:hover {
+  background: var(--p-primary-05, rgba(107, 0, 0, .05));
+  border-color: var(--p-primary, #6b0000);
+}
+
+/* --- Contenedor sticky de controles --- */
+.saldos-controls {
+  position: sticky;
+  top: var(--pub-header-height, 68px);
+  z-index: 15;
+  border-bottom: 1px solid var(--p-primary-15, rgba(107, 0, 0, .15));
+  padding: 20px 0;
+  margin: 0 0 12px;
+  background: var(--p-bg);
+}
+
+@media (min-width: 768px) {
+  .saldos-controls {
+    padding: 30px 0;
+    margin-bottom: 16px;
+  }
+}
+
+.saldos-controls__row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas:
+    "search search search"
+    "orden  orden  orden"
+    "filtros filtros destacados";
+  gap: 8px;
+  align-items: center;
+}
+
+/* --- Buscador --- */
+.saldos-controls__search {
+  grid-area: search;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 6px;
+}
+
+.saldos-controls__search input {
+  width: 100%;
+  padding: 8px 42px 8px 38px;
+  border: 1px solid var(--p-primary-25, #d4cdbc);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--p-text, #1a1210);
+  font-size: 14px;
+  font-family: inherit;
+  height: 40px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.saldos-controls__search input:focus {
+  outline: none;
+  border-color: var(--p-primary, #6b0000);
+  box-shadow: 0 0 0 3px var(--p-primary-10, rgba(107, 0, 0, .1));
+}
+
+.saldos-controls__search::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b0000' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m21 21-4.35-4.35'/></svg>") no-repeat center;
+  background-size: contain;
+  pointer-events: none;
+  opacity: .7;
+}
+
+/* Ocultar la X nativa del input search */
+.saldos-controls__search input[type="search"]::-webkit-search-cancel-button,
+.saldos-controls__search input[type="search"]::-webkit-search-decoration,
+.saldos-controls__search input[type="search"]::-webkit-search-results-button,
+.saldos-controls__search input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.saldos-controls__search input[type="search"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* --- Botón QR --- */
+.saldos-qr-btn {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--p-primary, #6b0000);
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.saldos-qr-btn:hover {
+  background: var(--p-primary-10, rgba(107, 0, 0, .1));
+}
+
+/* --- Botón Filtros --- */
+.saldos-controls__btn {
+  grid-area: filtros;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--p-primary-25, #d4cdbc);
+  background: #fff;
+  color: var(--p-primary, #6b0000);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .15s ease;
+  white-space: nowrap;
+  height: 40px;
+}
+
+.saldos-controls__btn:hover {
+  background: var(--p-primary, #6b0000);
+  border-color: var(--p-primary, #6b0000);
+  color: #fff;
+}
+
+.saldos-controls__btn.has-filters {
+  background: var(--p-primary, #6b0000);
+  color: var(--p-secondary, #e8e4d2);
+  border-color: var(--p-primary, #6b0000);
+}
+
+.saldos-controls__btn.has-filters::after {
+  content: attr(data-count);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--p-secondary, #e8e4d2);
+  color: var(--p-primary, #6b0000);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* --- Orden --- */
+.saldos-orden-wrapper {
+  grid-area: orden;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.saldos-orden-select {
+  width: 100%;
+  padding: 8px 28px 8px 12px;
+  border: 1px solid var(--p-primary-25, #d4cdbc);
+  background: #6b0000;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  max-width: 100%;
+  height: 40px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+}
+
+.saldos-orden-select:hover {
+  background-color: #4d0000;
+}
+
+.saldos-orden-select:focus {
+  outline: none;
+  background-color: #ffffff;
+  color: #6b0000;
+  border-color: var(--p-primary, #6b0000);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b0000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+}
+
+/* --- Toggle destacados --- */
+.saldos-toggle-destacados {
+  grid-area: destacados;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--p-primary-25, #d4cdbc);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--p-primary, #6b0000);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: all .15s ease;
+  height: 40px;
+  white-space: nowrap;
+}
+
+.saldos-toggle-destacados input {
+  accent-color: var(--p-primary, #6b0000);
+}
+
+.saldos-toggle-destacados:hover {
+  background: var(--p-primary, #6b0000);
+  border-color: var(--p-primary, #6b0000);
+  color: #fff;
+}
+
+/* --- Contador --- */
+.saldos-controls__count {
+  display: none;
+}
+
+@keyframes countPulse {
+  0%   { transform: scale(1);    color: inherit; }
+  40%  { transform: scale(1.06); color: #6b0000; }
+  100% { transform: scale(1);    color: inherit; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saldos-controls__count.is-updating {
+    animation: none;
+  }
+}
+
+/* --- Desktop: 1 fila --- */
+@media (min-width: 768px) {
+  .saldos-controls__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    grid-template-columns: none;
+    grid-template-areas: none;
+  }
+
+  .saldos-controls__search {
+    grid-area: auto;
+    flex: 1 1 260px;
+    min-width: 220px;
+    width: auto;
+    order: 1;
+  }
+
+  .saldos-controls__search input {
+    height: 42px;
+    padding: 10px 44px 10px 40px;
+  }
+
+  .saldos-controls__btn {
+    grid-area: auto;
+    order: 2;
+    width: auto;
+    height: 42px;
+    padding: 10px 14px;
+  }
+
+  .saldos-orden-wrapper {
+    grid-area: auto;
+    order: 3;
+    width: auto;
+  }
+
+  .saldos-orden-select {
+    width: auto;
+    min-width: 180px;
+    height: 42px;
+    padding: 10px 30px 10px 12px;
+  }
+
+  .saldos-toggle-destacados {
+    grid-area: auto;
+    order: 5;
+    width: auto;
+    height: 42px;
+    padding: 10px 12px;
+  }
+
+  .saldos-controls__count {
+    display: inline-flex;
+    order: 6;
+    margin-left: auto;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #6b0000;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    align-items: center;
+    height: 32px;
+  }
+}
+
+/* --- Desktop grande --- */
+@media (min-width: 1024px) {
+  .saldos-controls__search {
+    flex: 1 1 320px;
+  }
+  .saldos-orden-select {
+    min-width: 200px;
+  }
+}
+
+/* --- Móvil muy chico --- */
+@media (max-width: 360px) {
+  .saldos-controls__row {
+    gap: 6px;
+  }
+
+  .saldos-controls__search input,
+  .saldos-controls__btn,
+  .saldos-orden-select,
+  .saldos-toggle-destacados {
+    height: 38px;
+    font-size: 12px;
+  }
+
+  .saldos-toggle-destacados span {
+    font-size: 11.5px;
+  }
+}

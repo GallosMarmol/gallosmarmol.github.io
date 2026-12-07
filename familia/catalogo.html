@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Catálogo · Gallos Mármol</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Catálogo de mármol, travertino, granito, cuarzo y piedra natural. Filtra por material, acabado y medidas y consulta por WhatsApp.">
+<meta name="robots" content="index,follow" id="catalogo-robots">
+<link rel="canonical" href="https://gallosmarmol.com/familia/catalogo.html">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gallos Mármol">
+<meta property="og:title" content="Catálogo · Gallos Mármol">
+<meta property="og:description" content="Catálogo de mármol, granito, cuarzo y piedra natural. Consulta por WhatsApp.">
+<meta property="og:image" content="https://gallosmarmol.com/familia/assets/img/catalogo/Foto_01.webp">
+<meta property="og:url" content="https://gallosmarmol.com/familia/catalogo.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Catálogo · Gallos Mármol">
+<meta name="twitter:description" content="Catálogo de mármol, granito, cuarzo y piedra natural. Consulta por WhatsApp.">
+<meta name="twitter:image" content="https://gallosmarmol.com/familia/assets/img/catalogo/Foto_01.webp">
+
+<link rel="icon" type="image/png" href="../shared/assets/foto_02.png">
+<link rel="stylesheet" href="../shared/css/shared.css">
+<link rel="stylesheet" href="./assets/css/public.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.css">
+<link rel="preload" as="image" href="assets/img/catalogo/Foto_01.webp" fetchpriority="high">
+</head>
+
+<body class="page-catalogo" data-linea="catalogo">
+
+<noscript>
+  <div style="max-width:640px;margin:60px auto;padding:24px;background:#fef3f2;border:1px solid #f5c2c0;border-radius:8px;color:#a63d33;text-align:center;font-size:14px;line-height:1.5;" role="alert">
+    <strong>Necesitas activar JavaScript</strong> para ver los productos del catálogo.
+    Por favor, actívalo en tu navegador y recarga la página.
+  </div>
+</noscript>
+
+<header class="pub-header" id="pub-header"></header>
+
+<main id="catalogo-main">
+
+  <!-- ============================================================ -->
+  <!-- HERO -->
+  <!-- ============================================================ -->
+  <section class="page-hero page-hero--catalogo page-hero--con-foto">
+    <div class="page-hero__bg" aria-hidden="true">
+      <img src="assets/img/catalogo/Foto_01.webp" alt="" width="1920" height="600"
+           loading="eager" fetchpriority="high" decoding="async" class="page-hero__bg-img">
+      <div class="page-hero__overlay"></div>
+    </div>
+
+    <div class="page-hero-in">
+      <div class="kicker">
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Catálogo de productos
+      </div>
+
+      <h1>Catálogo</h1>
+
+      <p class="page-hero__subtitle">
+        Explora nuestro catálogo de mármol, travertino, granito, cuarzo, gress, porcelanato y muchos más. Filtra por material, acabado y medidas para encontrar el producto ideal para tu proyecto.
+      </p>
+
+      <!-- Contador (se llena dinámicamente) -->
+      <div id="catalogo-countdown" class="saldos-countdown" hidden></div>
+
+      <div class="page-hero-cta">
+        <button type="button" class="btn btn-gold" id="btn-como-funciona"
+                aria-haspopup="dialog" aria-controls="drawer-como-funciona" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          ¿Cómo funciona?
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="btn-como-llegar"
+                aria-haspopup="dialog" aria-controls="drawer-como-llegar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          ¿Cómo llegar?
+        </button>
+      </div>
+
+      <div id="catalogo-actualizado" class="saldos-actualizado" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CONTENIDO PRINCIPAL -->
+  <!-- ============================================================ -->
+  <div class="saldos-page">
+
+    <!-- Se oculta cuando el catálogo está en mantenimiento, próximamente o finalizado -->
+    <div id="catalogo-contenido">
+
+      <!-- Barra sticky de controles -->
+      <div class="saldos-controls">
+        <div class="saldos-controls__row">
+
+          <!-- Buscador con QR y limpiar -->
+          <div class="saldos-controls__search" id="catalogo-search-wrap">
+            <input type="search" id="catalogo-search" placeholder="Buscar producto…"
+                   autocomplete="off" enterkeyhint="search" aria-label="Buscar productos"
+                   aria-autocomplete="list" aria-controls="catalogo-sugerencias">
+            <span class="saldos-search-sku-badge" id="catalogo-search-sku-badge" hidden aria-live="polite">Buscando por SKU</span>
+            <span class="saldos-search-loading" id="catalogo-search-loading" hidden aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="42" stroke-dashoffset="14">
+                  <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.8s" repeatCount="indefinite"/>
+                </circle>
+              </svg>
+            </span>
+            <button type="button" class="saldos-search-clear" id="catalogo-search-clear" hidden title="Limpiar búsqueda" aria-label="Limpiar búsqueda">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+            <button type="button" class="saldos-qr-btn" id="catalogo-qr-btn" title="Escanear código QR" aria-label="Escanear código QR">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"
+                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="saldos-sugerencias" id="catalogo-sugerencias" role="listbox" hidden></div>
+          </div>
+
+          <!-- Filtros -->
+          <button type="button" class="saldos-controls__btn" id="catalogo-btn-filtros"
+                  aria-label="Abrir filtros" aria-haspopup="dialog" aria-controls="catalogo-sheet" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M3 6h18M6 12h12M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Filtros
+          </button>
+
+          <!-- Orden -->
+          <label class="saldos-orden-wrapper">
+            <select id="catalogo-orden" class="saldos-orden-select" aria-label="Ordenar por">
+              <option value="mayor-descuento">Mayor descuento</option>
+              <option value="menor-precio">Menor precio</option>
+              <option value="mayor-precio">Mayor precio</option>
+              <option value="recientes">Más recientes</option>
+              <option value="a-z">A-Z</option>
+              <option value="orden">Recomendados</option>
+            </select>
+          </label>
+
+          <!-- Solo destacados -->
+          <label class="saldos-toggle-destacados" title="Mostrar solo productos destacados">
+            <input type="checkbox" id="catalogo-solo-destacados">
+            <span>Destacados</span>
+          </label>
+
+          <!-- Contador de resultados -->
+          <div class="saldos-controls__count" id="catalogo-count" aria-live="polite">Cargando…</div>
+
+        </div>
+      </div>
+
+      <!-- Chips de familia -->
+      <div class="saldos-familias" id="catalogo-familias" role="group" aria-label="Filtrar por familia"></div>
+
+      <!-- Chips de filtros activos -->
+      <div class="saldos-activos" id="catalogo-activos" role="list" aria-label="Filtros activos"></div>
+
+      <!-- Grid de productos (con 4 tarjetas de carga iniciales) -->
+      <div class="saldos-productos saldos-productos--grid" id="catalogo-grid" aria-busy="true">
+        <div class="saldos-skeleton-card"><div class="saldos-skeleton-media"></div><div class="saldos-skeleton-body"><div class="saldos-skeleton-line saldos-skeleton-line--short"></div><div class="saldos-skeleton-line saldos-skeleton-line--long"></div><div class="saldos-skeleton-line saldos-skeleton-line--price"></div><div class="saldos-skeleton-actions"><div class="saldos-skeleton-btn"></div><div class="saldos-skeleton-btn"></div></div></div></div>
+        <div class="saldos-skeleton-card"><div class="saldos-skeleton-media"></div><div class="saldos-skeleton-body"><div class="saldos-skeleton-line saldos-skeleton-line--short"></div><div class="saldos-skeleton-line saldos-skeleton-line--long"></div><div class="saldos-skeleton-line saldos-skeleton-line--price"></div><div class="saldos-skeleton-actions"><div class="saldos-skeleton-btn"></div><div class="saldos-skeleton-btn"></div></div></div></div>
+        <div class="saldos-skeleton-card"><div class="saldos-skeleton-media"></div><div class="saldos-skeleton-body"><div class="saldos-skeleton-line saldos-skeleton-line--short"></div><div class="saldos-skeleton-line saldos-skeleton-line--long"></div><div class="saldos-skeleton-line saldos-skeleton-line--price"></div><div class="saldos-skeleton-actions"><div class="saldos-skeleton-btn"></div><div class="saldos-skeleton-btn"></div></div></div></div>
+        <div class="saldos-skeleton-card"><div class="saldos-skeleton-media"></div><div class="saldos-skeleton-body"><div class="saldos-skeleton-line saldos-skeleton-line--short"></div><div class="saldos-skeleton-line saldos-skeleton-line--long"></div><div class="saldos-skeleton-line saldos-skeleton-line--price"></div><div class="saldos-skeleton-actions"><div class="saldos-skeleton-btn"></div><div class="saldos-skeleton-btn"></div></div></div></div>
+      </div>
+
+      <!-- Scroll infinito: loader + fin de resultados -->
+      <div class="saldos-infinite" id="catalogo-infinite">
+        <div class="saldos-infinite__sentinel" id="catalogo-infinite-sentinel" aria-hidden="true"></div>
+
+        <div class="saldos-infinite__loader" id="catalogo-infinite-loader" hidden aria-live="polite">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="42" stroke-dashoffset="14">
+              <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.9s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+          <span>Cargando más productos…</span>
+        </div>
+
+        <div class="saldos-infinite__fin" id="catalogo-infinite-fin" hidden>
+          <div class="saldos-infinite__fin-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <p class="saldos-infinite__fin-text">
+            Has visto todos los productos de esta búsqueda.
+            <br>
+            <span>Prueba otra búsqueda o filtro para encontrar más opciones.</span>
+          </p>
+          <div class="saldos-infinite__fin-ctas" id="catalogo-infinite-ctas">
+            <a href="#" class="saldos-infinite__fin-btn saldos-infinite__fin-btn--ghost" id="catalogo-infinite-whatsapp">
+              ¿No encuentras lo que buscas? Escríbenos por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /#catalogo-contenido -->
+
+    <!-- Bloque de "bloqueado" (finalizado, próximamente o mantenimiento) -->
+    <div id="catalogo-bloqueado"></div>
+
+  </div><!-- /.saldos-page -->
+</main>
+
+<!-- ============================================================ -->
+<!-- BOTTOM SHEET DE FILTROS -->
+<!-- ============================================================ -->
+<div class="saldos-sheet-backdrop" id="catalogo-sheet-backdrop"></div>
+
+<aside class="saldos-sheet" id="catalogo-sheet" role="dialog" aria-modal="true" aria-labelledby="catalogo-sheet-title" aria-hidden="true">
+  <div class="saldos-sheet__handle"></div>
+  <div class="saldos-sheet__header">
+    <h2 class="saldos-sheet__title" id="catalogo-sheet-title">Filtros</h2>
+    <button type="button" class="saldos-sheet__close" id="catalogo-sheet-close" aria-label="Cerrar filtros">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="saldos-sheet__body">
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-familia">
+      <h3 class="saldos-filtro-grupo__titulo">Familia</h3>
+      <div class="saldos-filtro-opciones" id="catalogo-opciones-familia"></div>
+    </div>
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-material">
+      <h3 class="saldos-filtro-grupo__titulo">Material</h3>
+      <div class="saldos-filtro-opciones" id="catalogo-opciones-material"></div>
+    </div>
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-acabado">
+      <h3 class="saldos-filtro-grupo__titulo">Acabado</h3>
+      <div class="saldos-filtro-opciones" id="catalogo-opciones-acabado"></div>
+    </div>
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-calidad">
+      <h3 class="saldos-filtro-grupo__titulo">Calidad</h3>
+      <div class="saldos-filtro-opciones" id="catalogo-opciones-calidad"></div>
+    </div>
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-borde">
+      <h3 class="saldos-filtro-grupo__titulo">Borde</h3>
+      <div class="saldos-filtro-opciones" id="catalogo-opciones-borde"></div>
+    </div>
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-largo">
+      <h3 class="saldos-filtro-grupo__titulo">Largo</h3>
+      <div class="saldos-filtro-opciones" id="catalogo-opciones-largo"></div>
+    </div>
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-ancho">
+      <h3 class="saldos-filtro-grupo__titulo">Ancho</h3>
+      <div class="saldos-filtro-opciones" id="catalogo-opciones-ancho"></div>
+    </div>
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-espesor">
+      <h3 class="saldos-filtro-grupo__titulo">Espesor</h3>
+      <div class="saldos-filtro-opciones" id="catalogo-opciones-espesor"></div>
+    </div>
+
+    <!-- Precio (slider noUiSlider) -->
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-precio">
+      <h3 class="saldos-filtro-grupo__titulo">Precio</h3>
+      <div class="saldos-precio-slider-wrapper">
+        <div id="catalogo-precio-slider" class="saldos-precio-slider"></div>
+        <div class="saldos-precio-valores">
+          <span id="catalogo-precio-min-valor">S/ 0</span>
+          <span id="catalogo-precio-max-valor">S/ 0</span>
+        </div>
+      </div>
+      <button type="button" class="saldos-precio-reset" id="catalogo-precio-reset">Resetear rango</button>
+    </div>
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-descuento">
+      <h3 class="saldos-filtro-grupo__titulo">Descuento</h3>
+      <div class="saldos-filtro-opciones" id="catalogo-opciones-descuento"></div>
+    </div>
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-stock">
+      <h3 class="saldos-filtro-grupo__titulo">Disponibilidad</h3>
+      <label class="saldos-toggle-stock">
+        <input type="checkbox" id="catalogo-toggle-stock">
+        <span>Solo con stock</span>
+      </label>
+    </div>
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-destacados">
+      <h3 class="saldos-filtro-grupo__titulo">Destacados</h3>
+      <label class="saldos-toggle-stock">
+        <input type="checkbox" id="catalogo-toggle-destacados">
+        <span>Solo destacados</span>
+      </label>
+    </div>
+
+    <div class="saldos-filtro-grupo" id="catalogo-grupo-modelo">
+      <h3 class="saldos-filtro-grupo__titulo">Modelo</h3>
+      <input type="search" id="catalogo-modelo-search" class="saldos-modelo-search"
+             placeholder="Buscar modelo…" autocomplete="off" aria-label="Buscar modelo">
+    </div>
+
+  </div>
+
+  <div class="saldos-sheet__footer">
+    <button type="button" class="btn-limpiar" id="catalogo-btn-limpiar">Limpiar</button>
+    <button type="button" class="btn-aplicar" id="catalogo-btn-aplicar">Aplicar filtros</button>
+  </div>
+</aside>
+
+<!-- ============================================================ -->
+<!-- MODAL QR -->
+<!-- ============================================================ -->
+<div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" aria-hidden="true">
+  <div class="qr-modal__content">
+    <button type="button" class="qr-modal__close" id="qr-modal-close" aria-label="Cerrar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <h2 class="qr-modal__title" id="qr-modal-title">Escanear código QR</h2>
+    <p class="qr-modal__hint">Apunta la cámara al código QR del producto.</p>
+    <div id="qr-reader" class="qr-modal__reader"></div>
+    <p class="qr-modal__status" id="qr-status"></p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BOTÓN VOLVER ARRIBA -->
+<!-- ============================================================ -->
+<button type="button" id="btn-top" class="saldos-btn-top" aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<!-- ============================================================ -->
+<!-- PREGUNTAS FRECUENTES (botón flotante + drawer) -->
+<!-- ============================================================ -->
+<button type="button" class="outlet-faq-fab" id="catalogo-faq-fab"
+        aria-label="Preguntas frecuentes del catálogo" aria-haspopup="dialog"
+        aria-controls="catalogo-faq-drawer" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+    <line x1="12" y1="17" x2="12.01" y2="17"/>
+  </svg>
+</button>
+
+<div class="outlet-faq-backdrop" id="catalogo-faq-backdrop"></div>
+
+<aside class="outlet-faq-drawer" id="catalogo-faq-drawer" role="dialog" aria-modal="true" aria-labelledby="catalogo-faq-title" aria-hidden="true">
+  <div class="outlet-faq-header">
+    <h2 class="outlet-faq-title" id="catalogo-faq-title">Preguntas frecuentes del catálogo</h2>
+    <button type="button" class="outlet-faq-close" id="catalogo-faq-close" aria-label="Cerrar preguntas frecuentes">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="outlet-faq-body">
+
+    <details class="outlet-faq-item">
+      <summary class="outlet-faq-summary">
+        <span>¿Cómo consulto por un producto?</span>
+        <svg class="outlet-faq-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="outlet-faq-answer">
+        Usa el botón flotante de WhatsApp y cuéntanos qué producto te interesa. Un asesor te responderá con disponibilidad, precio final y coordinación de compra.
+      </div>
+    </details>
+
+    <details class="outlet-faq-item">
+      <summary class="outlet-faq-summary">
+        <span>¿La consulta reserva stock?</span>
+        <svg class="outlet-faq-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="outlet-faq-answer">
+        No. La consulta <strong>no reserva stock</strong>. La disponibilidad y el precio final se confirman con el asesor al momento de la compra.
+      </div>
+    </details>
+
+    <details class="outlet-faq-item">
+      <summary class="outlet-faq-summary">
+        <span>¿Los precios mostrados son finales?</span>
+        <svg class="outlet-faq-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="outlet-faq-answer">
+        Los precios mostrados son <strong>referenciales</strong>. El precio final se confirma con el asesor, según disponibilidad y condiciones comerciales vigentes.
+      </div>
+    </details>
+
+    <details class="outlet-faq-item">
+      <summary class="outlet-faq-summary">
+        <span>¿Cómo busco por SKU o por medidas?</span>
+        <svg class="outlet-faq-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="outlet-faq-answer">
+        Escribe el SKU completo del producto o una medida, por ejemplo «24 pulg» o «60 cm». También puedes usar el escáner QR del producto desde el buscador.
+      </div>
+    </details>
+
+    <details class="outlet-faq-item">
+      <summary class="outlet-faq-summary">
+        <span>¿Las fotos muestran el color y las vetas exactas?</span>
+        <svg class="outlet-faq-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="outlet-faq-answer">
+        No necesariamente. La piedra natural presenta variaciones en vetas y tonos, y las imágenes son referenciales. Te recomendamos solicitar una muestra física a tu asesor antes de realizar tu pedido.
+      </div>
+    </details>
+
+  </div>
+</aside>
+
+<!-- ============================================================ -->
+<!-- DRAWER "¿CÓMO FUNCIONA?" -->
+<!-- ============================================================ -->
+<div class="como-funciona-backdrop" id="como-funciona-backdrop"></div>
+
+<aside class="como-funciona-drawer" id="drawer-como-funciona" role="dialog" aria-modal="true" aria-labelledby="como-funciona-title" aria-hidden="true">
+  <div class="como-funciona-header">
+    <h2 class="como-funciona-title" id="como-funciona-title">¿Cómo consultar en el catálogo?</h2>
+    <button type="button" class="como-funciona-close" id="como-funciona-close" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="como-funciona-body">
+
+    <div class="como-funciona-intro">
+      Esta página es <strong>solo para consultas</strong>. No es una tienda online: no se realizan compras ni se reserva stock desde aquí.
+    </div>
+
+    <ol class="como-funciona-steps">
+      <li class="como-funciona-step">
+        <span class="como-funciona-step__num">1</span>
+        <div class="como-funciona-step__content">
+          <h3>Busca o filtra</h3>
+          <p>Encuentra los productos que te interesan usando el buscador o los filtros (material, acabado, medidas, etc.).</p>
+        </div>
+      </li>
+      <li class="como-funciona-step">
+        <span class="como-funciona-step__num">2</span>
+        <div class="como-funciona-step__content">
+          <h3>Anota el producto</h3>
+          <p>Puedes copiar el nombre o el SKU del producto que te interesa para enviarlo por WhatsApp.</p>
+        </div>
+      </li>
+      <li class="como-funciona-step">
+        <span class="como-funciona-step__num">3</span>
+        <div class="como-funciona-step__content">
+          <h3>Escríbenos por WhatsApp</h3>
+          <p>Toca el botón flotante de WhatsApp y cuéntanos qué producto buscas. Un asesor te responderá.</p>
+        </div>
+      </li>
+      <li class="como-funciona-step">
+        <span class="como-funciona-step__num">4</span>
+        <div class="como-funciona-step__content">
+          <h3>Recibe disponibilidad y precio</h3>
+          <p>El asesor te confirmará disponibilidad, precio final y coordinará la compra.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="como-funciona-nota">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+      </svg>
+      <div>
+        <strong>Importante:</strong> la consulta <strong>no reserva stock</strong> ni realiza una compra. La disponibilidad y el precio final se confirman al momento de la compra.
+      </div>
+    </div>
+
+    <button type="button" class="como-funciona-cta" id="btn-como-funciona-ver-productos">Ver productos ↓</button>
+
+  </div>
+</aside>
+
+<!-- ============================================================ -->
+<!-- DRAWER "CÓMO LLEGAR" -->
+<!-- ============================================================ -->
+<div class="como-llegar-backdrop" id="como-llegar-backdrop"></div>
+
+<aside class="como-llegar-drawer" id="drawer-como-llegar" role="dialog" aria-modal="true" aria-labelledby="como-llegar-title" aria-hidden="true">
+  <div class="como-llegar-header">
+    <h2 class="como-llegar-title" id="como-llegar-title">Cómo llegar a Gallos Mármol</h2>
+    <button type="button" class="como-llegar-close" id="como-llegar-close" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="como-llegar-body">
+
+    <div class="como-llegar-info">
+      <h3>Gallos Mármol</h3>
+      <p class="como-llegar-direccion" id="como-llegar-direccion-texto">
+        Antigua Panamericana Sur km. 40, Zona Industrial – Urb. Las Praderas de Lurín (Av. Gallos 100)<br>
+        Lurín, Lima
+      </p>
+    </div>
+
+    <div class="como-llegar-mapa">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!4v1795579983137!6m8!1m7!1sGupkOSZmq1ank4_SMHAPQA!2m2!1d-12.30179840111289!2d-76.83788571126573!3f205.82!4f0.5999999999999943!5f0.7820865974627469"
+        width="100%" height="240" style="border:0;" allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" title="Ubicación de Gallos Mármol"></iframe>
+    </div>
+
+    <div class="como-llegar-detalles">
+      <div class="como-llegar-detalle">
+        <div>
+          <strong>Horarios</strong>
+          <p>Lun – Dom: 10:00 a.m. – 5:00 p.m.</p>
+        </div>
+      </div>
+      <div class="como-llegar-detalle">
+        <div>
+          <strong>Referencia</strong>
+          <p>Ubícanos entre la Av. Gallos y la Av. Separadora</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="como-llegar-acciones">
+      <a href="https://maps.app.goo.gl/U9CrUQpyHQqU1JaL6" target="_blank" rel="noopener noreferrer"
+         class="como-llegar-btn como-llegar-btn--primary">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        Abrir en Google Maps
+      </a>
+      <button type="button" class="como-llegar-btn como-llegar-btn--ghost" id="como-llegar-copiar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        Copiar dirección
+      </button>
+    </div>
+
+  </div>
+</aside>
+
+<!-- ============================================================ -->
+<!-- SCRIPTS -->
+<!-- ============================================================ -->
+<script src="../shared/js/shared.js"></script>
+<script src="./assets/js/pub-shell.js"></script>
+<script src="./assets/js/tracking.js" defer></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.js" defer></script>
+
+<script type="module">
+  import { initCatalogo } from './assets/js/catalogo-core.js';
+  import { initWhatsApp } from './assets/js/whatsapp.js';
+
+  initCatalogo({
+    linea: 'catalogo',
+    origen: 'catalogo',
+    porPagina: 12,
+    storageKeys: {
+      orden: 'gm.catalogo.orden',
+      vista: 'catalogo_vista'
+    },
+    countdown: true,
+    bloqueo: true,
+    faqs: true,
+    qr: true,
+    sugerencias: true,
+    filtrosPrecio: true,
+    filtrosAvanzados: true,
+    heroImgSelector: '.page-hero__bg-img',
+    ctaScrollSelector: '.saldos-controls'
+  });
+
+  // WhatsApp (botón flotante + modal que asigna asesor y genera el lead).
+  // initCatalogo() ya lo inicia por dentro; esta llamada es un respaldo y solo actúa si,
+  // una vez cargada la página, el botón flotante no existe (así nunca se duplica).
+  const asegurarWhatsApp = () => {
+    if (!document.getElementById('wa-fab') && !document.querySelector('.wa-fab')) {
+      initWhatsApp({ linea: 'catalogo', origen: 'catalogo' });
+    }
+  };
+  if (document.readyState === 'complete') asegurarWhatsApp();
+  else window.addEventListener('load', asegurarWhatsApp, { once: true });
+</script>
+
+</body>
+</html>

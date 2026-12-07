@@ -1,0 +1,21 @@
+/* ============================================================
+   GALLOS MÁRMOL — Catálogo público
+   Entry point. Importa todos los módulos en orden.
+   ============================================================ */
+
+@import url('./public/01-reset.css');
+@import url('./public/02-header.css');
+@import url('./public/03-hero.css');
+@import url('./public/04-layout.css');
+@import url('./public/05-controls.css');
+@import url('./public/06-filters-sheet.css');
+@import url('./public/07-search-suggestions.css');
+@import url('./public/08-product-card.css');
+@import url('./public/09-states.css');
+@import url('./public/10-drawers.css');
+@import url('./public/11-whatsapp.css');
+@import url('./public/12-toasts.css');
+@import url('./public/13-fabs.css');
+@import url('./public/14-responsive.css');
+@import url('./public/15-a11y.css');
+@import url('./public/16-qr.css');

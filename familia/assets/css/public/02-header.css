@@ -1,0 +1,77 @@
+/* ============================================================
+   02. HEADER PÚBLICO
+   ============================================================ */
+
+.pub-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(107, 0, 0, .92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--brand-light, #e8e4d2);
+  border-bottom: 1px solid rgba(232, 228, 210, .08);
+}
+
+.pub-header-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+}
+
+.pub-header-in--minimal {
+  justify-content: space-between;
+  padding: 10px 28px;
+}
+
+.pub-logo {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--brand-light, #e8e4d2);
+}
+
+.pub-logo span {
+  color: var(--brand-light, #e8e4d2);
+}
+
+.pub-logo--img {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity .15s ease;
+}
+
+.pub-logo--img:hover {
+  opacity: .85;
+}
+
+.pub-logo-img {
+  height: 65px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.pub-cta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .pub-header-in--minimal {
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pub-logo-img {
+    height: 60px;
+  }
+}

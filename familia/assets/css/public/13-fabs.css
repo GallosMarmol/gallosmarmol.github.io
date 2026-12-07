@@ -1,0 +1,102 @@
+/* ============================================================
+   13. PILA DE FABs
+   Orden vertical (esquina inferior derecha):
+     1. WhatsApp        → bottom: 24px
+     2. Volver arriba   → bottom: 96px
+     3. FAQs            → bottom: 164px
+   Nota: el botón "Mi solicitud" (.cot-fab) fue eliminado.
+   ============================================================ */
+
+/* --- Base común (posicionamiento horizontal) --- */
+.wa-fab,
+#btn-top,
+.outlet-faq-fab {
+  position: fixed;
+  right: 24px;
+  left: auto;
+}
+
+/* ============================================================
+   BOTÓN VOLVER ARRIBA
+   ============================================================ */
+#btn-top {
+  bottom: 100px;
+  z-index: 902;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #6b0000;
+  color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, .1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .2s ease, transform .15s ease;
+}
+
+#btn-top:not(.visible) {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+#btn-top:hover {
+  background: #4b0000;
+}
+
+#btn-top:focus-visible {
+  outline: 2px solid #6b0000;
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   FAB FAQs (la posición base está en 10-drawers.css)
+   Aquí solo reforzamos el z-index y la alineación.
+   ============================================================ */
+.outlet-faq-fab {
+  z-index: 899;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .wa-fab,
+  #btn-top,
+  .outlet-faq-fab {
+    right: 16px;
+  }
+
+  #btn-top {
+    bottom: 80px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ============================================================
+   SAFE AREA (iPhone notch)
+   ============================================================ */
+@supports (padding: max(0px)) {
+  @media (max-width: 640px) {
+    .wa-fab,
+    #btn-top,
+    .outlet-faq-fab {
+      right: max(16px, env(safe-area-inset-right, 0px) + 8px);
+    }
+  }
+}
+
+/* ============================================================
+   ACCESIBILIDAD
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  #btn-top {
+    transition: opacity .2s ease;
+  }
+  #btn-top:not(.visible) {
+    transform: none;
+  }
+}

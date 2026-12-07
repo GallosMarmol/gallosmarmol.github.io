@@ -1,0 +1,80 @@
+/* ============================================================
+   16. MODAL QR
+   ============================================================ */
+
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.qr-modal.open {
+  display: flex;
+}
+
+.qr-modal__content {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+.qr-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: var(--p-primary, #6b0000);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.qr-modal__close:hover {
+  background: var(--p-primary-05, rgba(107, 0, 0, .05));
+}
+
+.qr-modal__close svg {
+  display: block;
+}
+
+.qr-modal__title {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 20px;
+  color: var(--p-primary, #6b0000);
+  margin: 0 0 6px;
+}
+
+.qr-modal__hint {
+  font-size: 13px;
+  color: var(--p-primary, #6b0000);
+  opacity: 0.7;
+  margin: 0 0 16px;
+}
+
+.qr-modal__reader {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+
+.qr-modal__status {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--p-primary, #6b0000);
+  min-height: 20px;
+}

@@ -1,0 +1,486 @@
+/* ============================================================
+   11. WHATSAPP: FAB + MODAL + BOTÓN COMPARTIR
+   ============================================================ */
+
+/* ============================================================
+   FAB
+   ============================================================ */
+.wa-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  left: auto;
+  z-index: 900;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 0;
+  background: #25D366;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, .35);
+  transition: transform .15s ease, box-shadow .15s ease;
+  animation: waPulse 2s ease-in-out infinite;
+}
+
+.wa-fab:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 32px rgba(37, 211, 102, .45);
+  animation: none;
+}
+
+.wa-fab:focus-visible {
+  outline: 2px solid #128c4e;
+  outline-offset: 3px;
+}
+
+@keyframes waPulse {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(37, 211, 102, .35);
+  }
+  50% {
+    box-shadow: 0 8px 24px rgba(37, 211, 102, .35), 0 0 0 6px rgba(37, 211, 102, .08);
+  }
+}
+
+/* === Ocultar FAB solo en producto.html (tiene sticky bar) === */
+@media (max-width: 899px) {
+  body.page-producto .wa-fab {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.wa-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.wa-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.wa-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .5);
+  cursor: pointer;
+}
+
+.wa-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+  transform: translateY(20px) scale(.96);
+  transition: transform .28s ease;
+  z-index: 1;
+}
+
+.wa-modal.open .wa-modal__panel {
+  transform: translateY(0) scale(1);
+}
+
+/* Header */
+.wa-modal__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, .06);
+  position: relative;
+}
+
+.wa-modal__header-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wa-modal__header-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-right: 32px;
+}
+
+.wa-modal__title {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f1f1f;
+  line-height: 1.3;
+}
+
+.wa-modal__subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  color: #777;
+  line-height: 1.4;
+}
+
+.wa-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: #999;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color .15s ease;
+}
+
+.wa-modal__close:hover {
+  background: rgba(0, 0, 0, .06);
+}
+
+/* Formulario */
+.wa-form {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wa-form[hidden] {
+  display: none !important;
+}
+
+.wa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wa-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #333;
+}
+
+.wa-required {
+  color: #c0392b;
+}
+
+.wa-field input,
+.wa-field textarea,
+.wa-pais-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, .15);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1f1f1f;
+  background: #fff;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.wa-field input:focus,
+.wa-field textarea:focus,
+.wa-pais-select:focus {
+  outline: none;
+  border-color: #25D366;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, .15);
+}
+
+.wa-field input.wa-input-error,
+.wa-field textarea.wa-input-error {
+  border-color: #c0392b;
+  background: rgba(192, 57, 43, .03);
+}
+
+.wa-field textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.wa-phone-wrapper {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 8px;
+}
+
+.wa-pais-select {
+  padding: 10px 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.wa-error {
+  font-size: 11.5px;
+  color: #c0392b;
+  min-height: 0;
+  margin-top: 2px;
+}
+
+.wa-error:empty {
+  display: none;
+}
+
+.wa-actions {
+  margin-top: 4px;
+}
+
+/* Botones del modal */
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .1s ease;
+  text-decoration: none;
+  border: 1px solid transparent;
+  width: 100%;
+}
+
+.wa-btn--primary {
+  background: #25D366;
+  color: #fff;
+  border-color: #25D366;
+}
+
+.wa-btn--primary:hover:not(:disabled) {
+  background: #128c4e;
+  border-color: #128c4e;
+}
+
+.wa-btn--primary:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+.wa-btn--ghost {
+  background: transparent;
+  color: #6b0000;
+  border-color: rgba(107, 0, 0, .25);
+}
+
+.wa-btn--ghost:hover {
+  background: rgba(107, 0, 0, .06);
+}
+
+/* Spinner */
+.wa-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: waSpin .8s linear infinite;
+}
+
+@keyframes waSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Privacidad */
+.wa-privacy {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #999;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.wa-privacy strong {
+  color: #6b0000;
+}
+
+/* ============================================================
+   PANTALLA DE ÉXITO
+   ============================================================ */
+.wa-success {
+  padding: 32px 24px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.wa-success[hidden] {
+  display: none !important;
+}
+
+.wa-success__icon {
+  color: #25D366;
+  animation: waBounce .6s ease;
+}
+
+@keyframes waBounce {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+
+.wa-success__title {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.wa-success__text {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+  max-width: 340px;
+}
+
+.wa-success__ref {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #888;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  padding: 6px 12px;
+  background: #f4f1ea;
+  border-radius: 6px;
+}
+
+.wa-success__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   BOTÓN "COMPARTIR POR WHATSAPP" (color de marca)
+   Se usa en producto.html u otras páginas.
+   NO es verde como el FAB para no confundir.
+   ============================================================ */
+.btn-compartir-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  transition: background .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+  min-height: 46px;
+  background: #800000;
+  color: #fff;
+  border: 1px solid #800000;
+}
+
+.btn-compartir-wa:hover {
+  background: #4d0000;
+  border-color: #4d0000;
+}
+
+.btn-compartir-wa:active {
+  transform: translateY(1px);
+}
+
+.btn-compartir-wa:focus-visible {
+  outline: 2px solid #800000;
+  outline-offset: 2px;
+}
+
+.btn-compartir-wa[aria-disabled="true"] {
+  opacity: .4;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.btn-compartir-wa svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .wa-fab {
+    bottom: 16px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+  }
+  .wa-fab svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .wa-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .wa-modal__panel {
+    max-width: 100%;
+    border-radius: 16px 16px 0 0;
+    max-height: 92vh;
+    transform: translateY(100%);
+  }
+  .wa-modal.open .wa-modal__panel {
+    transform: translateY(0);
+  }
+  .wa-phone-wrapper {
+    grid-template-columns: 84px 1fr;
+  }
+}
+
+/* Safe area (iPhone notch) */
+@supports (padding: max(0px)) {
+  @media (max-width: 640px) {
+    .wa-fab {
+      right: max(16px, env(safe-area-inset-right, 0px) + 8px);
+      bottom: max(16px, env(safe-area-inset-bottom, 0px) + 8px);
+    }
+  }
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .wa-fab,
+  .wa-modal,
+  .wa-modal__panel,
+  .wa-success__icon {
+    animation: none;
+    transition: none;
+  }
+}

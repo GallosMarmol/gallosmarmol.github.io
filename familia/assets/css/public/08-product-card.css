@@ -1,0 +1,545 @@
+/* ============================================================
+   08. PRODUCT CARD — Gallos Mármol
+   Paleta: #800000 / #FFFFFF / #FAF9F6 / #DDD5C5 / #171717 / #777777
+   Tipografía: Poppins
+   ============================================================ */
+
+:root {
+  --card-primary: #800000;
+  --card-primary-2: #8b1a1a;
+  --card-white: #FFFFFF;
+  --card-bg-warm: #FAF9F6;
+  --card-border: #DDD5C5;
+  --card-text: #171717;
+  --card-text-muted: #777777;
+  --card-success: #2d6a3e;
+  --card-success-bg: #e6f4ea;
+  --card-danger: #800000;
+  --card-radius: 14px;
+  --card-radius-sm: 8px;
+  --card-radius-btn: 10px;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+  --card-shadow-hover: 0 8px 24px rgba(128, 0, 0, .10);
+  --card-font: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================================
+   CONTENEDOR DE GRID
+   ============================================================ */
+.saldos-productos--grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 420px) {
+  .saldos-productos--grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (min-width: 640px) {
+  .saldos-productos--grid {
+    gap: 18px;
+  }
+}
+
+@media (min-width: 900px) {
+  .saldos-productos--grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .saldos-productos--grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+}
+
+.saldos-productos {
+  margin-bottom: 40px;
+}
+
+/* ============================================================
+   CARD BASE
+   ============================================================ */
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--card-white);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  color: var(--card-text);
+  font-family: var(--card-font);
+  text-decoration: none;
+  box-shadow: var(--card-shadow);
+  cursor: default;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--card-primary);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.product-card:focus-within {
+  outline: 2px solid var(--card-primary);
+  outline-offset: 2px;
+}
+
+.product-card.is-inactive {
+  opacity: .65;
+  filter: grayscale(.35);
+  pointer-events: none;
+}
+
+.product-card--saldo .product-media {
+  aspect-ratio: 1 / 1;
+}
+
+/* ============================================================
+   FLAG "NO DISPONIBLE"
+   ============================================================ */
+.product-flag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 6;
+  padding: 4px 10px;
+  background: var(--card-danger);
+  color: var(--card-white);
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ============================================================
+   MEDIA (imagen del producto — clickeable)
+   ============================================================ */
+.product-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--card-bg-warm);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.product-media:focus-visible {
+  outline: 2px solid var(--card-primary);
+  outline-offset: -2px;
+}
+
+.product-media-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform .35s ease;
+}
+
+.product-card:hover .product-media-img {
+  transform: scale(1.025);
+}
+
+.product-media-swatch {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   BADGES SUPERPUESTOS (sobre la imagen, arriba izquierda)
+   ============================================================ */
+.product-badges--overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: calc(100% - 20px);
+  pointer-events: none;
+}
+
+.product-badges--overlay .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+
+.badge--outlet {
+  background: #800000;
+  color: #FFFFFF;
+}
+
+.badge--oferta {
+  background: #e6f4ea;
+  color: #2d6a3e;
+}
+
+.badge--destacado {
+  background: #FAF9F6;
+  color: #800000;
+  border: 1px solid #DDD5C5;
+}
+
+.badge--agotado {
+  background: #800000;
+  color: #FFFFFF;
+}
+
+/* ============================================================
+   ETIQUETA DE SUPERFICIE (abajo izquierda sobre la imagen)
+   ============================================================ */
+.product-surface-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, .95);
+  color: #171717;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   ETIQUETA DE DESCUENTO (abajo derecha sobre la imagen)
+   ============================================================ */
+.product-discount-tag {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  background: #800000;
+  color: #FFFFFF;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   BODY (información estática, NO clickeable)
+   ============================================================ */
+.product-card .product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  cursor: default;
+}
+
+.product-card .product-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* Eyebrow: familia · origen */
+.product-card .eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--card-primary);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-card .eyebrow .dot-sep {
+  opacity: .6;
+  margin: 0 3px;
+}
+
+/* Título: MAYÚSCULAS, 2-3 líneas máximo */
+.product-card .product-title {
+  font-family: var(--card-font);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  color: var(--card-text);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* SKU debajo del nombre */
+.product-card .product-sku {
+  font-size: 10.5px;
+  color: var(--card-text-muted);
+  line-height: 1.3;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: .01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   MEDIDAS (LARGO / ANCHO / ESPESOR)
+   ============================================================ */
+.product-medidas {
+  list-style: none;
+  padding: 8px 10px;
+  margin: 0;
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius-sm);
+  background: var(--card-bg-warm);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 10px;
+  font-size: 11.5px;
+}
+
+.product-medidas--tres {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.product-medidas li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.product-medidas .k {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--card-text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.product-medidas .v {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--card-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================
+   PRECIO
+   ============================================================ */
+.product-card .product-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px solid var(--card-border);
+  margin-top: 2px;
+}
+
+.product-card .price-old {
+  font-size: 11.5px;
+  color: var(--card-text-muted);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.product-card .price {
+  font-family: var(--card-font);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--card-primary);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.product-card .price--consultar {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.product-card .unit {
+  font-size: 11px;
+  color: var(--card-text-muted);
+  font-weight: 500;
+}
+
+.product-card .price-igv {
+  display: block;
+  flex-basis: 100%;
+  font-size: 10px;
+  color: var(--card-text-muted);
+  font-weight: 400;
+  margin-top: 1px;
+  letter-spacing: .01em;
+}
+
+/* ============================================================
+   BOTÓN "VER DETALLE"
+   ============================================================ */
+.product-card .card-acciones {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.product-card .btn-ver-detalle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 14px;
+  background: var(--card-white);
+  border: 1px solid var(--card-primary);
+  color: var(--card-primary);
+  border-radius: var(--card-radius-btn);
+  font-family: var(--card-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, transform .1s ease;
+}
+
+.product-card .btn-ver-detalle:hover {
+  background: var(--card-primary);
+  color: var(--card-white);
+}
+
+.product-card .btn-ver-detalle:active {
+  transform: scale(.98);
+}
+
+.product-card .btn-ver-detalle:focus-visible {
+  outline: 2px solid var(--card-primary);
+  outline-offset: 2px;
+}
+
+.product-card .btn-ver-detalle svg {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+}
+
+/* ============================================================
+   MÓVIL
+   ============================================================ */
+@media (max-width: 419px) {
+  .product-card .product-body {
+    padding: 10px 12px 12px;
+    gap: 7px;
+  }
+  .product-card .product-title {
+    font-size: 13.5px;
+  }
+  .product-card .price {
+    font-size: 18px;
+  }
+  .product-card .product-medidas {
+    gap: 6px 8px;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .product-card .btn-ver-detalle {
+    min-height: 38px;
+    font-size: 11.5px;
+  }
+  .product-surface-tag,
+  .product-discount-tag {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+  .product-badges--overlay .badge {
+    padding: 3px 7px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 560px) {
+  .product-card .product-title {
+    font-size: 14px;
+  }
+  .product-card .price {
+    font-size: 19px;
+  }
+}
+
+/* ============================================================
+   ACCESIBILIDAD
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-media-img,
+  .product-card .btn-ver-detalle {
+    transition: none;
+  }
+  .product-card:hover {
+    transform: none;
+  }
+  .product-card:hover .product-media-img {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .product-card {
+    border-color: #800000;
+  }
+  .product-card .price {
+    color: #800000;
+    font-weight: 800;
+  }
+  .product-card .btn-ver-detalle {
+    border-width: 2px;
+  }
+}

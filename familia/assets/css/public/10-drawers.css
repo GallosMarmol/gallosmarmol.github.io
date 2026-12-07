@@ -1,0 +1,604 @@
+/* ============================================================
+   10. DRAWERS: "¿Cómo funciona?", "Cómo llegar", FAQs
+   ============================================================ */
+
+/* ============================================================
+   DRAWER "¿CÓMO FUNCIONA?"
+   ============================================================ */
+.como-funciona-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+  z-index: 1000;
+}
+
+.como-funciona-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.como-funciona-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(480px, 100%);
+  background: #fff;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, .18);
+  transform: translateX(100%);
+  transition: transform .28s ease;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+}
+
+.como-funciona-drawer.open {
+  transform: translateX(0);
+}
+
+.como-funciona-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+  flex-shrink: 0;
+}
+
+.como-funciona-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.como-funciona-close {
+  border: 0;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.como-funciona-close:hover {
+  background: rgba(0, 0, 0, .06);
+}
+
+.como-funciona-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.como-funciona-intro {
+  padding: 14px 16px;
+  background: rgba(107, 0, 0, .06);
+  border-left: 3px solid #6b0000;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #4a1a1a;
+  margin-bottom: 20px;
+}
+
+.como-funciona-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.como-funciona-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.como-funciona-step__num {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #6b0000;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.como-funciona-step__content h3 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.como-funciona-step__content p {
+  margin: 0;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.como-funciona-nota {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: #fdf6e3;
+  border: 1px solid #f0d68a;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #6b4a10;
+  margin-bottom: 20px;
+}
+
+.como-funciona-nota svg {
+  flex-shrink: 0;
+  color: #b8860b;
+  margin-top: 1px;
+}
+
+.como-funciona-cta {
+  display: block;
+  text-align: center;
+  padding: 12px 20px;
+  background: #6b0000;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color .15s ease;
+}
+
+.como-funciona-cta:hover {
+  background: #4a0000;
+}
+
+button.como-funciona-cta {
+  width: 100%;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (max-width: 640px) {
+  .como-funciona-drawer { width: 100%; }
+  .como-funciona-body { padding: 16px; }
+  .como-funciona-title { font-size: 16px; }
+}
+
+/* ============================================================
+   DRAWER "CÓMO LLEGAR"
+   ============================================================ */
+.como-llegar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+  z-index: 1000;
+}
+
+.como-llegar-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.como-llegar-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(460px, 100%);
+  background: #fff;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, .18);
+  transform: translateX(100%);
+  transition: transform .28s ease;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+}
+
+.como-llegar-drawer.open {
+  transform: translateX(0);
+}
+
+.como-llegar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+  flex-shrink: 0;
+}
+
+.como-llegar-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.como-llegar-close {
+  border: 0;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.como-llegar-close:hover {
+  background: rgba(0, 0, 0, .06);
+}
+
+.como-llegar-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.como-llegar-info h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.como-llegar-direccion {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.como-llegar-mapa {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f4f1ea;
+  line-height: 0;
+}
+
+.como-llegar-mapa iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+}
+
+.como-llegar-detalles {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.como-llegar-detalle {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.como-llegar-detalle strong {
+  display: block;
+  font-size: 13px;
+  color: #1f1f1f;
+  margin-bottom: 2px;
+  font-weight: 700;
+}
+
+.como-llegar-detalle p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.como-llegar-detalle a {
+  color: #6b0000;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.como-llegar-detalle a:hover {
+  text-decoration: underline;
+}
+
+.como-llegar-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.como-llegar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+  border: 1px solid transparent;
+  font-family: inherit;
+  width: 100%;
+}
+
+.como-llegar-btn--primary {
+  background: #6b0000;
+  color: #fff;
+  border-color: #6b0000;
+}
+
+.como-llegar-btn--primary:hover {
+  background: #4a0000;
+  border-color: #4a0000;
+}
+
+.como-llegar-btn--ghost {
+  background: transparent;
+  color: #6b0000;
+  border-color: rgba(107, 0, 0, .25);
+}
+
+.como-llegar-btn--ghost:hover {
+  background: rgba(107, 0, 0, .06);
+  border-color: #6b0000;
+}
+
+/* Estados del botón copiar */
+.como-llegar-btn.is-copied {
+  background: #2e7d32;
+  color: #fff;
+  border-color: #2e7d32;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.como-llegar-btn.is-error {
+  background: #c0392b;
+  color: #fff;
+  border-color: #c0392b;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.como-llegar-btn.is-copied,
+.como-llegar-btn.is-error {
+  animation: btnCopiarPulse .3s ease;
+}
+
+@keyframes btnCopiarPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 640px) {
+  .como-llegar-drawer { width: 100%; }
+  .como-llegar-body { padding: 16px; }
+  .como-llegar-title { font-size: 16px; }
+}
+
+/* ============================================================
+   FAB Y DRAWER DE FAQs
+   ============================================================ */
+.outlet-faq-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 160px;
+  z-index: 899;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #6b0000;
+  color: #e8e4d2;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.outlet-faq-fab:hover {
+  background: #4d0000;
+  transform: scale(1.06);
+}
+
+.outlet-faq-fab:active {
+  transform: scale(0.98);
+}
+
+.outlet-faq-fab:focus-visible {
+  outline: 2px solid #e8e4d2;
+  outline-offset: 3px;
+}
+
+.outlet-faq-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 18, 16, 0.5);
+  z-index: 96;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.outlet-faq-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.outlet-faq-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 420px;
+  max-width: 100%;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s 0.3s;
+}
+
+.outlet-faq-drawer.open {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s 0s;
+}
+
+.outlet-faq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(107, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.outlet-faq-title {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: #6b0000;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.outlet-faq-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #6b0000;
+  padding: 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.outlet-faq-close:hover {
+  background: rgba(107, 0, 0, 0.05);
+}
+
+.outlet-faq-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 24px;
+}
+
+.outlet-faq-item {
+  border-bottom: 1px solid rgba(107, 0, 0, 0.1);
+  padding: 4px 0;
+}
+
+.outlet-faq-item:last-child {
+  border-bottom: none;
+}
+
+.outlet-faq-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #6b0000;
+  transition: color 0.15s ease;
+}
+
+.outlet-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.outlet-faq-summary:hover {
+  color: #4d0000;
+}
+
+.outlet-faq-chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+  color: #6b0000;
+}
+
+.outlet-faq-item[open] .outlet-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.outlet-faq-answer {
+  padding: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #1a1210;
+}
+
+@media (max-width: 640px) {
+  .outlet-faq-fab {
+    width: 48px;
+    height: 48px;
+    right: 16px;
+    bottom: 192px;
+  }
+  .outlet-faq-fab svg {
+    width: 20px;
+    height: 20px;
+  }
+  .outlet-faq-drawer {
+    width: 100vw;
+    max-width: 100vw;
+  }
+  .outlet-faq-title {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .como-funciona-drawer,
+  .como-llegar-drawer,
+  .outlet-faq-drawer,
+  .como-funciona-backdrop,
+  .como-llegar-backdrop,
+  .outlet-faq-backdrop {
+    transition: none;
+  }
+}

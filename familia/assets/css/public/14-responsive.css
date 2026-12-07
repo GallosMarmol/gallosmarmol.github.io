@@ -1,0 +1,112 @@
+/* ============================================================
+   14. RESPONSIVE GLOBAL
+   Breakpoints: 920px, 768px, 640px, 560px
+   ============================================================ */
+
+/* ============================================================
+   TABLET (≤ 920px)
+   ============================================================ */
+@media (max-width: 920px) {
+  .pub-hero-in {
+    grid-template-columns: 1fr;
+  }
+
+  .pub-hero-side {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid rgba(232, 228, 210, .14);
+    padding-top: 20px;
+  }
+
+  .material-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split-band {
+    grid-template-columns: 1fr;
+  }
+
+  .split-band .half.outlet {
+    border-right: none;
+    border-bottom: 1px solid rgba(232, 228, 210, .1);
+  }
+
+  .pub-footer-in {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ============================================================
+   MÓVIL GRANDE (≤ 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  .saldos-controls {
+    padding: 16px 0;
+  }
+
+  .pub-section {
+    padding: 40px 20px;
+  }
+
+  .pub-section-head h2 {
+    font-size: 24px;
+  }
+}
+
+/* ============================================================
+   MÓVIL (≤ 640px)
+   ============================================================ */
+@media (max-width: 640px) {
+  .page-hero {
+    padding: 40px 20px;
+  }
+
+  .saldos-page {
+    padding: 16px 12px 32px;
+  }
+
+  .pub-section {
+    padding: 32px 16px;
+  }
+
+  .btn {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+}
+
+/* ============================================================
+   MÓVIL CHICO (≤ 560px)
+   ============================================================ */
+@media (max-width: 560px) {
+  .material-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pub-footer-in {
+    grid-template-columns: 1fr;
+  }
+
+  .pub-hero-side .figure {
+    font-size: 28px;
+  }
+
+  .split-band .half {
+    padding: 32px 20px;
+  }
+
+  .material-cell .swatch {
+    width: 44px;
+    height: 44px;
+    top: 10px;
+    right: 10px;
+  }
+
+  .saldos-countdown__time {
+    gap: 8px;
+  }
+
+  .saldos-countdown__time .tiempo-seg b {
+    font-size: 18px;
+  }
+}

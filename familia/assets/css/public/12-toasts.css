@@ -1,0 +1,89 @@
+/* ============================================================
+   12. TOASTS
+   ============================================================ */
+
+.gm-toast-solicitud {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%) translateY(20px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 14px;
+  background: #1f1f1f;
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 950;
+  max-width: calc(100vw - 32px);
+  opacity: 0;
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.gm-toast-solicitud.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --- Tipos --- */
+.gm-toast-solicitud--exito   { background: #2e7d32; }
+.gm-toast-solicitud--error   { background: #c0392b; }
+.gm-toast-solicitud--info    { background: #2c3e50; }
+
+/* --- Iconos --- */
+.gm-toast-solicitud__icon {
+  color: #4ade80;
+  flex-shrink: 0;
+}
+
+.gm-toast-solicitud__icon--error  { color: #fff; }
+.gm-toast-solicitud__icon--info   { color: #64b5f6; }
+
+/* --- Texto --- */
+.gm-toast-solicitud__text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- Botón opcional --- */
+.gm-toast-solicitud__btn {
+  border: 0;
+  background: #fff;
+  color: #6b0000;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color .15s ease;
+}
+
+.gm-toast-solicitud__btn:hover {
+  background: #f4f1ea;
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+  .gm-toast-solicitud {
+    bottom: 80px;
+    font-size: 12.5px;
+    padding: 8px 10px 8px 12px;
+    max-width: calc(100vw - 24px);
+  }
+  .gm-toast-solicitud__text {
+    max-width: 200px;
+  }
+}
+
+/* --- Accesibilidad --- */
+@media (prefers-reduced-motion: reduce) {
+  .gm-toast-solicitud {
+    transition: none;
+  }
+}
