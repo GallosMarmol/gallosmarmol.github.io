@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Acceso al sistema de gestión de Gallos Mármol">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>Iniciar sesión · Gallos Mármol</title>
+  <link rel="icon" type="image/png" href="../shared/assets/foto_02.png">
+  <link rel="stylesheet" href="../shared/css/shared.css">
+  <style>
+    /* ============================================================
+       LOGIN: estilos locales
+       Colores como variables · modo claro
+       ============================================================ */
+
+    :root {
+      --lg-bg: #ffffff;
+      --lg-card: #ffffff;
+      --lg-border: #6b0000;
+      --lg-shadow: rgba(107, 0, 0, .18);
+      --lg-text: #1a1210;
+      --lg-muted: #6e6559;
+      --lg-accent: #6b0000;
+      --lg-btn: #6b0000;
+      --lg-btn-hover: #4d0000;
+      --lg-btn-text: #ffffff;
+      --lg-input-bg: #ffffff;
+      --lg-input-border: #e6dfd1;
+      --lg-input-border-hover: #d4cdbc;
+      --lg-placeholder: #756c5f;
+      --lg-focus-ring: rgba(107, 0, 0, .12);
+      --lg-danger: #a63d33;
+      --lg-danger-bg: rgba(166, 61, 51, .07);
+      --lg-danger-border: rgba(166, 61, 51, .22);
+      --lg-warn: #8a5a00;
+      --lg-info: #1f5f7a;
+      --lg-info-bg: rgba(31, 95, 122, .07);
+      --lg-info-border: rgba(31, 95, 122, .22);
+      --lg-spinner-track: #e6dfd1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--lg-bg);
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: var(--lg-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* === Layout principal === */
+    .login-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .login-page { padding: 2rem; }
+    }
+
+    /* === Card === */
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--lg-card);
+      border: 1px solid var(--lg-border);
+      border-radius: 12px;
+      padding: 1.75rem 1.5rem;
+      box-shadow: 0 10px 40px -24px var(--lg-shadow);
+    }
+
+    @media (min-width: 640px) {
+      .login-card { padding: 2.25rem 2rem; }
+    }
+
+    /* === Logo === */
+    .login-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .login-logo-img {
+      max-width: 110px;
+      height: auto;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .login-logo-img { max-width: 140px; }
+    }
+
+    /* === Títulos === */
+    .login-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+      margin: 0 0 0.35rem;
+      color: var(--lg-text);
+      letter-spacing: -.01em;
+    }
+
+    .login-subtitle {
+      text-align: center;
+      color: var(--lg-muted);
+      font-size: 0.875rem;
+      margin: 0 0 1.5rem;
+      line-height: 1.5;
+    }
+
+    /* === Aviso informativo (sesión expirada, etc.) === */
+    .info-msg {
+      color: var(--lg-info);
+      font-size: 13px;
+      text-align: center;
+      margin: 0 0 1.25rem;
+      padding: 10px 14px;
+      background: var(--lg-info-bg);
+      border: 1px solid var(--lg-info-border);
+      border-radius: 8px;
+      line-height: 1.45;
+    }
+
+    .info-msg[hidden] { display: none; }
+
+    /* === Formulario === */
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* El display:flex anularía el atributo hidden: se restaura aquí */
+    .login-form[hidden] { display: none; }
+
+    /* === Campo === */
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--lg-text);
+    }
+
+    .field-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--lg-accent);
+      pointer-events: none;
+      opacity: .7;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      border: 1px solid var(--lg-input-border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 16px; /* 16px evita el zoom automático en iOS */
+      color: var(--lg-text);
+      background: var(--lg-input-bg);
+      transition: border-color .15s ease, box-shadow .15s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    @media (min-width: 640px) {
+      .login-input {
+        padding: 11px 14px 11px 42px;
+        font-size: 14px;
+      }
+    }
+
+    .login-input::placeholder { color: var(--lg-placeholder); }
+
+    .login-input:hover { border-color: var(--lg-input-border-hover); }
+
+    .login-input:focus {
+      outline: none;
+      border-color: var(--lg-accent);
+      box-shadow: 0 0 0 3px var(--lg-focus-ring);
+    }
+
+    .login-input.input-error,
+    .login-input[aria-invalid="true"] {
+      border-color: var(--lg-danger);
+      background: var(--lg-danger-bg);
+    }
+
+    .login-input.has-toggle { padding-right: 46px; }
+
+    /* === Mensajes por campo === */
+    .field-error {
+      margin: 6px 0 0;
+      color: var(--lg-danger);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .field-error[hidden] { display: none; }
+
+    .caps-hint {
+      margin: 6px 0 0;
+      color: var(--lg-warn);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .caps-hint[hidden] { display: none; }
+
+    /* === Mostrar/ocultar contraseña === */
+    .password-toggle {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--lg-muted);
+      cursor: pointer;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .password-toggle:hover {
+      background: var(--lg-focus-ring);
+      color: var(--lg-accent);
+    }
+
+    .password-toggle:focus-visible {
+      outline: 2px solid var(--lg-accent);
+      outline-offset: 2px;
+    }
+
+    .password-toggle svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--lg-accent);
+    }
+
+    .password-toggle .icon-eye-off { display: none; }
+    .password-toggle.is-visible .icon-eye { display: none; }
+    .password-toggle.is-visible .icon-eye-off { display: block; }
+
+    /* === Botón === */
+    .login-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      margin-top: 6px;
+      background: var(--lg-btn);
+      color: var(--lg-btn-text);
+      border: 1px solid var(--lg-btn);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 48px;
+      transition: background .15s ease, border-color .15s ease, transform .1s ease, opacity .15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .login-btn {
+        min-height: 44px;
+        font-size: 14px;
+      }
+    }
+
+    .login-btn:hover:not(:disabled) {
+      background: var(--lg-btn-hover);
+      border-color: var(--lg-btn-hover);
+    }
+
+    .login-btn:active:not(:disabled) { transform: translateY(1px); }
+
+    .login-btn:focus-visible {
+      outline: 2px solid var(--lg-accent);
+      outline-offset: 2px;
+    }
+
+    .login-btn:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* === Mensaje de error general === */
+    .error-msg {
+      color: var(--lg-danger);
+      font-size: 13px;
+      text-align: center;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--lg-danger-bg);
+      border: 1px solid var(--lg-danger-border);
+      border-radius: 8px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .error-msg.visible { display: block; }
+
+    /* === Estado de carga / éxito === */
+    .loading {
+      text-align: center;
+      color: var(--lg-muted);
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .loading.visible { display: block; }
+
+    /* === Verificación de sesión (estado inicial) === */
+    .checking-session {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 2rem 0 1rem;
+      color: var(--lg-muted);
+      font-size: 13.5px;
+    }
+
+    .checking-session.visible { display: flex; }
+
+    .checking-session .spinner {
+      width: 22px;
+      height: 22px;
+      border: 2.5px solid var(--lg-spinner-track);
+      border-right-color: var(--lg-accent);
+      animation-duration: .8s;
+    }
+
+    /* === Honeypot === */
+    .honeypot {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* === Movimiento reducido === */
+    @media (prefers-reduced-motion: reduce) {
+      .login-input,
+      .login-btn,
+      .password-toggle { transition: none; }
+      .spinner { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="login-page">
+    <div class="login-card">
+      <div class="login-logo">
+        <img
+          src="../shared/assets/foto_02.png"
+          alt="Gallos Mármol"
+          class="login-logo-img"
+          width="140"
+          height="56"
+          loading="eager"
+          decoding="async"
+        >
+      </div>
+
+      <h1 class="login-title" id="login-title">Acceso al sistema</h1>
+      <p class="login-subtitle">Ingresa tus credenciales para continuar</p>
+
+      <!-- Aviso informativo (por ejemplo, sesión expirada) -->
+      <div id="info-msg" class="info-msg" role="status" hidden></div>
+
+      <!-- Estado: verificando sesión (visible desde el inicio) -->
+      <div id="checking-session" class="checking-session visible" role="status" aria-live="polite" aria-atomic="true">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Verificando sesión…</span>
+      </div>
+
+      <!-- Formulario (oculto hasta terminar la verificación) -->
+      <form id="login-form" class="login-form" novalidate hidden>
+        <!-- Honeypot -->
+        <div class="honeypot" aria-hidden="true">
+          <input
+            type="text"
+            id="login-website"
+            name="hp_xyz_do_not_fill"
+            tabindex="-1"
+            autocomplete="off"
+          >
+        </div>
+
+        <!-- Correo -->
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <div class="field-input-wrapper">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <polyline points="3 7 12 13 21 7"/>
+            </svg>
+            <input
+              class="login-input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="tu@gallosmarmol.com.pe"
+              autocomplete="username"
+              autocapitalize="none"
+              inputmode="email"
+              spellcheck="false"
+              maxlength="254"
+              required
+              aria-required="true"
+              aria-describedby="email-error"
+            >
+          </div>
+          <p class="field-error" id="email-error" role="alert" hidden></p>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <div class="field-input-wrapper">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+            <input
+              class="login-input has-toggle"
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              maxlength="128"
+              required
+              aria-required="true"
+              aria-describedby="password-error caps-hint"
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              id="password-toggle"
+              aria-label="Mostrar contraseña"
+              aria-pressed="false"
+              title="Mostrar contraseña"
+            >
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-6.5 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                <line x1="2" y1="2" x2="22" y2="22"/>
+              </svg>
+            </button>
+          </div>
+          <p class="caps-hint" id="caps-hint" hidden>Bloq Mayús está activado.</p>
+          <p class="field-error" id="password-error" role="alert" hidden></p>
+        </div>
+
+        <!-- Enviar -->
+        <button class="login-btn" type="submit" id="btn-login">
+          <span id="btn-login-text" aria-live="polite">Ingresar</span>
+        </button>
+
+        <!-- Retroalimentación -->
+        <div id="error-msg" class="error-msg" role="alert"></div>
+        <div id="loading" class="loading" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module">
+    import { Auth } from '../shared/js/auth.js';
+
+    // ============================================================
+    // TEXTOS (centralizados)
+    // ============================================================
+    const T = {
+      btnIngresar: 'Ingresar',
+      btnIngresando: 'Ingresando…',
+      btnEspera: (s) => `Espera ${s} s`,
+      estadoVerificando: 'Verificando credenciales…',
+      estadoRedirigiendo: 'Redirigiendo…',
+
+      emailVacio: 'Ingresa tu correo electrónico.',
+      emailInvalido: 'Ingresa un correo válido, por ejemplo nombre@empresa.com.',
+      passwordVacia: 'Ingresa tu contraseña.',
+      revisaCampos: 'Revisa los campos marcados.',
+
+      credenciales: 'Correo o contraseña incorrectos.',
+      correoNoConfirmado: 'Debes confirmar tu correo antes de ingresar.',
+      cuentaNoHabilitada: 'Tu cuenta no está habilitada. Contacta al administrador.',
+      demasiadosIntentos: 'Demasiados intentos. Espera unos minutos antes de volver a intentar.',
+      bloqueoLocal: 'Demasiados intentos fallidos. Espera a que termine la cuenta regresiva.',
+      generico: 'No se pudo iniciar sesión. Intenta nuevamente.',
+      sinConexion: 'Sin conexión a internet. Revisa tu red e intenta de nuevo.',
+      errorRed: 'No se pudo conectar con el servidor. Intenta de nuevo en unos minutos.',
+      timeout: 'El servidor tardó demasiado en responder. Intenta de nuevo.',
+
+      sinPerfil: 'Tu cuenta no está configurada en el sistema. Contacta al administrador.',
+      inactivo: 'Tu cuenta está desactivada. Contacta al administrador.',
+      sinRol: 'Tu cuenta no tiene un rol asignado. Contacta al administrador.',
+      rolSinInicio: 'Tu rol no tiene una página de inicio configurada. Contacta al administrador.',
+
+      sesionExpirada: 'Tu sesión expiró. Ingresa nuevamente para continuar.',
+
+      sinRedireccion: 'No se pudo redirigir. Contacta al administrador.'
+    };
+
+    // ============================================================
+    // CONFIGURACIÓN
+    // ============================================================
+    const INTENTOS_KEY = 'login_intentos';
+    const MAX_INTENTOS = 5;
+    const COOLDOWN_MS = 30_000;
+    const TIMEOUT_MS = 15_000;
+    const MIN_ENVIO_MS = 300; // ajustado para no bloquear autofill
+    const EMAIL_MAX = 254;
+    const PASSWORD_MAX = 128;
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    // ============================================================
+    // DOM
+    // ============================================================
+    const $ = (id) => document.getElementById(id);
+
+    const form = $('login-form');
+    const checkingSession = $('checking-session');
+    const infoMsg = $('info-msg');
+    const errorMsg = $('error-msg');
+    const loading = $('loading');
+    const btnLogin = $('btn-login');
+    const btnLoginText = $('btn-login-text');
+    const emailInput = $('email');
+    const emailError = $('email-error');
+    const passwordInput = $('password');
+    const passwordError = $('password-error');
+    const passwordToggle = $('password-toggle');
+    const capsHint = $('caps-hint');
+    const honeypot = $('login-website');
+
+    const params = new URLSearchParams(window.location.search);
+    const MOTIVO = params.get('motivo');
+
+    let enviando = false;
+    let formMostradoEn = 0;
+    let timerBloqueo = null;
+    let bloqueoVisible = false;
+    let redirigiendo = false;
+
+    // ============================================================
+    // RATE LIMIT LOCAL (capa de UX; el límite real va en el servidor)
+    // ============================================================
+    function leerIntentos() {
+      try {
+        const raw = localStorage.getItem(INTENTOS_KEY);
+        if (!raw) return { count: 0, ts: 0 };
+        const data = JSON.parse(raw);
+        const count = Number.isInteger(data?.count) && data.count > 0 ? data.count : 0;
+        const ts = Number.isFinite(data?.ts) ? data.ts : 0;
+        return { count, ts };
+      } catch {
+        return { count: 0, ts: 0 };
+      }
+    }
+
+    function guardarIntentos(count) {
+      try {
+        localStorage.setItem(INTENTOS_KEY, JSON.stringify({ count, ts: Date.now() }));
+      } catch { /* almacenamiento no disponible */ }
+    }
+
+    function resetearIntentos() {
+      try {
+        localStorage.removeItem(INTENTOS_KEY);
+      } catch { /* almacenamiento no disponible */ }
+    }
+
+    /** Devuelve los segundos restantes de bloqueo, o null si no hay bloqueo. */
+    function segundosBloqueo() {
+      const { count, ts } = leerIntentos();
+      if (count < MAX_INTENTOS) return null;
+      const transcurrido = Date.now() - ts;
+      if (transcurrido < 0 || transcurrido >= COOLDOWN_MS) {
+        resetearIntentos();
+        return null;
+      }
+      return Math.ceil((COOLDOWN_MS - transcurrido) / 1000);
+    }
+
+    // ============================================================
+    // UI: botón, errores y estados
+    // ============================================================
+    function setBoton(texto, conSpinner = false) {
+      btnLogin.replaceChildren();
+      if (conSpinner) {
+        const sp = document.createElement('span');
+        sp.className = 'spinner';
+        sp.setAttribute('aria-hidden', 'true');
+        btnLogin.append(sp);
+      }
+      btnLogin.append(document.createTextNode(texto));
+    }
+
+    function mostrarError(texto) {
+      errorMsg.textContent = texto;
+      errorMsg.classList.add('visible');
+    }
+
+    function ocultarError() {
+      errorMsg.classList.remove('visible');
+      errorMsg.textContent = '';
+      bloqueoVisible = false;
+    }
+
+    function setErrorCampo(input, errorEl, mensaje) {
+      if (mensaje) {
+        input.classList.add('input-error');
+        input.setAttribute('aria-invalid', 'true');
+        errorEl.textContent = mensaje;
+        errorEl.hidden = false;
+      } else {
+        input.classList.remove('input-error');
+        input.removeAttribute('aria-invalid');
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+      }
+    }
+
+    function limpiarErroresCampo() {
+      setErrorCampo(emailInput, emailError, '');
+      setErrorCampo(passwordInput, passwordError, '');
+    }
+
+    function estadoCargando() {
+      enviando = true;
+      btnLogin.disabled = true;
+      btnLogin.setAttribute('aria-busy', 'true');
+      form.setAttribute('aria-busy', 'true');
+      setBoton(T.btnIngresando, true);
+      loading.textContent = T.estadoVerificando;
+      loading.classList.add('visible');
+    }
+
+    function estadoExito() {
+      btnLogin.disabled = true;
+      setBoton(T.estadoRedirigiendo, true);
+      loading.textContent = T.estadoRedirigiendo;
+      loading.classList.add('visible');
+    }
+
+    function estadoInactivo() {
+      enviando = false;
+      btnLogin.disabled = false;
+      btnLogin.setAttribute('aria-busy', 'false');
+      form.removeAttribute('aria-busy');
+      setBoton(T.btnIngresar);
+      loading.classList.remove('visible');
+      loading.textContent = '';
+      if (segundosBloqueo() !== null) iniciarBloqueoVisual();
+    }
+
+    // ============================================================
+    // CUENTA REGRESIVA DE BLOQUEO
+    // ============================================================
+    function iniciarBloqueoVisual() {
+      clearInterval(timerBloqueo);
+
+      const tick = () => {
+        const restante = segundosBloqueo();
+        if (restante === null) {
+          clearInterval(timerBloqueo);
+          timerBloqueo = null;
+          if (bloqueoVisible) ocultarError();
+          if (!enviando) {
+            btnLogin.disabled = false;
+            setBoton(T.btnIngresar);
+          }
+          return;
+        }
+        btnLogin.disabled = true;
+        setBoton(T.btnEspera(restante));
+      };
+
+      bloqueoVisible = true;
+      mostrarError(T.bloqueoLocal);
+      tick();
+      timerBloqueo = setInterval(tick, 1000);
+    }
+
+    // ============================================================
+    // MOSTRAR / OCULTAR CONTRASEÑA (sin robar foco)
+    // ============================================================
+    passwordToggle.addEventListener('click', () => {
+      const esVisible = passwordInput.type === 'text';
+      passwordInput.type = esVisible ? 'password' : 'text';
+      passwordToggle.classList.toggle('is-visible', !esVisible);
+      passwordToggle.setAttribute('aria-pressed', String(!esVisible));
+      const etiqueta = esVisible ? 'Mostrar contraseña' : 'Ocultar contraseña';
+      passwordToggle.setAttribute('aria-label', etiqueta);
+      passwordToggle.setAttribute('title', etiqueta);
+    });
+
+    // ============================================================
+    // AVISO DE BLOQ MAYÚS
+    // ============================================================
+    function revisarCaps(e) {
+      if (typeof e.getModifierState !== 'function') return;
+      capsHint.hidden = !e.getModifierState('CapsLock');
+    }
+
+    passwordInput.addEventListener('keydown', revisarCaps);
+    passwordInput.addEventListener('keyup', revisarCaps);
+    passwordInput.addEventListener('blur', () => { capsHint.hidden = true; });
+
+    // ============================================================
+    // VALIDACIÓN
+    // ============================================================
+    function normalizarEmail() {
+      emailInput.value = emailInput.value.trim().toLowerCase();
+      return emailInput.value;
+    }
+
+    function validarEmail() {
+      const email = normalizarEmail();
+      let msg = '';
+      if (!email) msg = T.emailVacio;
+      else if (email.length > EMAIL_MAX || !EMAIL_REGEX.test(email)) msg = T.emailInvalido;
+      setErrorCampo(emailInput, emailError, msg);
+      return !msg;
+    }
+
+    function validarPassword() {
+      const pass = passwordInput.value;
+      let msg = '';
+      if (!pass) msg = T.passwordVacia;
+      else if (pass.length > PASSWORD_MAX) msg = T.generico;
+      setErrorCampo(passwordInput, passwordError, msg);
+      return !msg;
+    }
+
+    function validarFormulario() {
+      const emailOk = validarEmail();
+      const passOk = validarPassword();
+      if (emailOk && passOk) return true;
+
+      mostrarError(T.revisaCampos);
+      (emailOk ? passwordInput : emailInput).focus();
+      return false;
+    }
+
+    emailInput.addEventListener('blur', () => {
+      if (emailInput.dataset.tocado) validarEmail();
+    });
+    passwordInput.addEventListener('blur', () => {
+      if (passwordInput.dataset.tocado) validarPassword();
+    });
+
+    [
+      [emailInput, emailError],
+      [passwordInput, passwordError]
+    ].forEach(([input, errorEl]) => {
+      input.addEventListener('input', () => {
+        input.dataset.tocado = '1';
+        if (!errorEl.hidden) setErrorCampo(input, errorEl, '');
+        if (errorMsg.classList.contains('visible') && !bloqueoVisible) ocultarError();
+      });
+    });
+
+    // ============================================================
+    // ERRORES DE AUTENTICACIÓN
+    // ============================================================
+    function clasificarError(error) {
+      if (error?.code === 'timeout') return 'timeout';
+      if (
+        !navigator.onLine ||
+        error?.name === 'AuthRetryableFetchError' ||
+        error instanceof TypeError
+      ) return 'red';
+      return 'credenciales';
+    }
+
+    function traducirError(code) {
+      switch (code) {
+        case 'email_not_confirmed':
+          return T.correoNoConfirmado;
+        case 'user_banned':
+          return T.cuentaNoHabilitada;
+        case 'too_many_requests':
+        case 'over_request_rate_limit':
+          return T.demasiadosIntentos;
+        case 'invalid_credentials':
+        case 'user_not_found':
+        case 'email_address_invalid':
+        default:
+          return T.credenciales;
+      }
+    }
+
+    function mensajeRechazo() {
+      switch (Auth.motivoRechazo) {
+        case 'inactivo': return T.inactivo;
+        case 'sin_rol': return T.sinRol;
+        default: return T.sinPerfil;
+      }
+    }
+
+    // ============================================================
+    // REDIRECCIÓN SEGURA
+    // ============================================================
+    function redirectSolicitado() {
+      const raw = params.get('redirect');
+      if (!raw || raw.length > 500) return null;
+      if (!raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\')) return null;
+      try {
+        const url = new URL(raw, window.location.origin);
+        if (url.origin !== window.location.origin) return null;
+        if (url.pathname === '/') return null; // evita bucle a raíz
+        if (url.pathname.startsWith('/auth/')) return null;
+        return url.pathname + url.search + url.hash;
+      } catch {
+        return null;
+      }
+    }
+
+    function resolverDestino(rol) {
+      const dashboard = Auth.getDashboardUrl(rol);
+      if (!dashboard) return null;
+      return redirectSolicitado() || dashboard;
+    }
+
+    function redirigirA(destino) {
+      try {
+        window.location.replace(destino);
+      } catch {
+        mostrarError(T.sinRedireccion);
+      }
+    }
+
+    // ============================================================
+    // TIMEOUT
+    // ============================================================
+    function conTimeout(promesa, ms) {
+      let t;
+      const limite = new Promise((_, reject) => {
+        t = setTimeout(() => {
+          const err = new Error('timeout');
+          err.code = 'timeout';
+          reject(err);
+        }, ms);
+      });
+      return Promise.race([promesa, limite]).finally(() => clearTimeout(t));
+    }
+
+    // ============================================================
+    // SESIÓN EXISTENTE (con guard contra doble redirección)
+    // ============================================================
+    async function redirigirSiHaySesion() {
+      if (redirigiendo) return false;
+      redirigiendo = true;
+      try {
+        const usuario = await Auth.getUsuarioActual();
+        if (!usuario) return false;
+
+        const destino = resolverDestino(usuario.perfil?.rol);
+        if (!destino) {
+          mostrarError(T.rolSinInicio);
+          await Auth.logout({ redirect: false });
+          return false;
+        }
+        window.location.replace(destino);
+        return true;
+      } finally {
+        redirigiendo = false;
+      }
+    }
+
+    function mostrarFormulario() {
+      checkingSession.classList.remove('visible');
+      form.hidden = false;
+      formMostradoEn = Date.now();
+
+      if (MOTIVO === 'expirada') {
+        infoMsg.textContent = T.sesionExpirada;
+        infoMsg.hidden = false;
+      }
+
+      if (segundosBloqueo() !== null) iniciarBloqueoVisual();
+
+      // No auto-focus en mobile (evita saltos de layout y teclado indeseado)
+      const esDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (esDesktop) {
+        setTimeout(() => emailInput.focus(), 50);
+      }
+    }
+
+    (async () => {
+      try {
+        if (MOTIVO === 'expirada') {
+          await Auth.logout({ redirect: false });
+        } else if (await redirigirSiHaySesion()) {
+          return;
+        }
+      } catch {
+        // Si falla la verificación, se muestra el formulario igualmente
+      }
+      mostrarFormulario();
+    })();
+
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      passwordInput.value = '';
+      if (!form.hidden) estadoInactivo();
+      redirigirSiHaySesion().catch(() => {});
+    });
+
+    // ============================================================
+    // ENVÍO
+    // ============================================================
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (enviando) return;
+
+      ocultarError();
+      limpiarErroresCampo();
+
+      // Ocultar aviso informativo (sesión expirada, etc.) al reintentar
+      if (!infoMsg.hidden) infoMsg.hidden = true;
+
+      // 1. Honeypot y tiempo mínimo (bots)
+      if (honeypot.value.trim() !== '' || Date.now() - formMostradoEn < MIN_ENVIO_MS) {
+        mostrarError(T.generico);
+        return;
+      }
+
+      // 2. Bloqueo local por intentos
+      if (segundosBloqueo() !== null) {
+        iniciarBloqueoVisual();
+        return;
+      }
+
+      // 3. Conexión
+      if (!navigator.onLine) {
+        mostrarError(T.sinConexion);
+        return;
+      }
+
+      // 4. Validación
+      if (!validarFormulario()) return;
+
+      const email = emailInput.value;
+      const password = passwordInput.value;
+      let exito = false;
+
+      estadoCargando();
+
+      try {
+        const usuario = await conTimeout(
+          Auth.login(email, password).then(() => Auth.getUsuarioActual()),
+          TIMEOUT_MS
+        );
+
+        if (!usuario) {
+          resetearIntentos();
+          mostrarError(mensajeRechazo());
+          await Auth.logout({ redirect: false });
+          return;
+        }
+
+        const destino = resolverDestino(usuario.perfil?.rol);
+        if (!destino) {
+          resetearIntentos();
+          mostrarError(T.rolSinInicio);
+          await Auth.logout({ redirect: false });
+          return;
+        }
+
+        exito = true;
+        resetearIntentos();
+        estadoExito();
+        redirigirA(destino);
+
+      } catch (error) {
+        const tipo = clasificarError(error);
+
+        if (tipo === 'timeout') {
+          mostrarError(T.timeout);
+          // Aseguramos cerrar sesión residual por si el servidor llegó a crearla
+          Auth.logout({ redirect: false }).catch(() => {});
+        } else if (tipo === 'red') {
+          mostrarError(T.errorRed);
+        } else {
+          guardarIntentos(leerIntentos().count + 1);
+          mostrarError(traducirError(error?.code));
+        }
+        passwordInput.value = '';
+
+      } finally {
+        if (!exito) estadoInactivo();
+      }
+    });
+  </script>
+
+</body>
+</html>
